@@ -1,22 +1,6 @@
 import pytest
 from httpx import AsyncClient, ASGITransport
 from src.app import app
-from src.services.config_service import ConfigService
-from src.routers.rules import get_config_service
-
-
-@pytest.fixture(autouse=True)
-def isolate_filesystem(tmp_path):
-    """所有测试使用临时文件系统，避免跨运行污染 (fix C1)"""
-    service = ConfigService(
-        rules_dir=tmp_path / "rules",
-        ontologies_dir=tmp_path / "ontologies",
-        tables_dir=tmp_path / "tables",
-        metrics_dir=tmp_path / "metrics",
-    )
-    app.dependency_overrides[get_config_service] = lambda: service
-    yield
-    app.dependency_overrides.clear()
 
 
 class TestRules:
