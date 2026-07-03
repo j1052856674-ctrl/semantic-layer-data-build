@@ -31,7 +31,16 @@ class ConfigService:
         if entity_type not in self._dirs:
             raise ValueError(f"Unknown entity type: {entity_type}")
         base_dir = self._dirs[entity_type]
-        return base_dir / f"{entity_id}.yml"
+        path = base_dir / f"{entity_id}.yml"
+        # Path traversal check
+        try:
+            resolved = path.resolve()
+            base_resolved = base_dir.resolve()
+            if not str(resolved).startswith(str(base_resolved)):
+                raise ValueError(f"Invalid entity_id: {entity_id}")
+        except (OSError, ValueError):
+            raise ValueError(f"Invalid entity_id: {entity_id}")
+        return path
 
     def save(self, entity_type: str, entity_id: str, data: dict):
         """保存实体到 YAML 文件。"""
