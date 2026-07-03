@@ -1,7 +1,6 @@
 import subprocess
 import os
 from pathlib import Path
-from datetime import datetime
 
 
 class GitService:
@@ -39,6 +38,7 @@ class GitService:
         status = subprocess.run(
             ["git", "status", "--porcelain"],
             cwd=self.repo_path,
+            check=True,
             capture_output=True,
             text=True,
         )
@@ -66,7 +66,7 @@ class GitService:
         author_name: str = None,
         author_email: str = None,
     ):
-        """git add 单个文件并 commit。"""
+        """git add 单个文件并 commit。若无变更则跳过（不抛异常）。"""
         env = os.environ.copy()
         if author_name:
             env["GIT_AUTHOR_NAME"] = author_name
@@ -75,6 +75,17 @@ class GitService:
 
         # 确保文件路径相对于 repo_path
         rel_path = file_path.relative_to(self.repo_path) if file_path.is_absolute() else file_path
+
+        # 先检查是否有变更
+        status = subprocess.run(
+            ["git", "status", "--porcelain", str(rel_path)],
+            cwd=self.repo_path,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        if not status.stdout.strip():
+            return  # 无变更，跳过
 
         subprocess.run(
             ["git", "add", str(rel_path)],
@@ -91,29 +102,35 @@ class GitService:
         )
 
     def get_commit_hash(self) -> str:
-        """获取当前 HEAD 的 commit hash。"""
-        result = subprocess.run(
-            ["git", "rev-parse", "HEAD"],
-            cwd=self.repo_path,
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-        return result.stdout.strip()
+        """获取当前 HEAD 的 commit hash。零 commit 仓库返回 None。"""
+        try:
+            result = subprocess.run(
+                ["git", "rev-parse", "HEAD"],
+                cwd=self.repo_path,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            return result.stdout.strip()
+        except subprocess.CalledProcessError:
+            return None
 
     def get_commit_log(self, max_count: int = 10) -> list[dict]:
-        """获取最近的 commit 日志。"""
-        result = subprocess.run(
-            [
-                "git", "log",
-                f"--max-count={max_count}",
-                "--format=%H|%s|%an|%ai",
-            ],
-            cwd=self.repo_path,
-            check=True,
-            capture_output=True,
-            text=True,
-        )
+        """获取最近的 commit 日志。零 commit 仓库返回 []。"""
+        try:
+            result = subprocess.run(
+                [
+                    "git", "log",
+                    f"--max-count={max_count}",
+                    "--format=%H|%s|%an|%ai",
+                ],
+                cwd=self.repo_path,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+        except subprocess.CalledProcessError:
+            return []
         commits = []
         for line in result.stdout.strip().split("\n"):
             if not line:

@@ -28,6 +28,8 @@ class ConfigService:
 
     def _entity_path(self, entity_type: str, entity_id: str) -> Path:
         """根据实体类型和 ID 返回对应的 YAML 文件路径。"""
+        if entity_type not in self._dirs:
+            raise ValueError(f"Unknown entity type: {entity_type}")
         base_dir = self._dirs[entity_type]
         return base_dir / f"{entity_id}.yml"
 
