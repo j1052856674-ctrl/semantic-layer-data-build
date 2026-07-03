@@ -144,3 +144,17 @@ class GitService:
                     "date": parts[3],
                 })
         return commits
+
+    def push(self, remote: str = "origin", branch: str = "main"):
+        """推送当前分支到远程仓库。"""
+        try:
+            subprocess.run(
+                ["git", "push", remote, branch],
+                cwd=self.repo_path,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            return True
+        except subprocess.CalledProcessError:
+            return False

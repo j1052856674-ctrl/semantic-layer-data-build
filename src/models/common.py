@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from typing import Optional, List, Generic, TypeVar
 
 T = TypeVar("T")
@@ -15,8 +15,12 @@ class PaginatedResponse(BaseModel, Generic[T]):
     page: int
     page_size: int
 
+    model_config = ConfigDict(from_attributes=True)
+
 
 class APIResponse(BaseModel, Generic[T]):
     code: str = "OK"
     data: Optional[T] = None
     message: Optional[str] = None
+
+    model_config = ConfigDict(from_attributes=True)

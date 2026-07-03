@@ -16,12 +16,21 @@ class SQLiteService:
         "metrics": "id",
     }
 
+    # 有效的表名白名单
+    _VALID_TABLES = {"rules", "ontologies", "tables", "metrics"}
+
     def __init__(self, db_path: Path = SQLITE_PATH):
         self.db_path = db_path
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
 
     def _pk_column(self, table: str) -> str:
         return self._PK_COLUMN.get(table, "id")
+
+    def _validate_table(self, table: str) -> str:
+        """验证表名，防止 SQL 注入"""
+        if table not in self._VALID_TABLES:
+            raise ValueError(f"Invalid table name: {table}")
+        return table
 
     def _get_db(self):
         return aiosqlite.connect(str(self.db_path))
@@ -62,8 +71,10 @@ class SQLiteService:
 
     async def upsert(self, table: str, key: str, data: dict):
         """插入或更新一条缓存记录。"""
+        table = self._validate_table(table)
         col = self._pk_column(table)
         async with self._get_db() as db:
+            # 使用参数化查询，表名通过白名单验证
             await db.execute(f"""
                 INSERT INTO {table} ({col}, data, updated_at)
                 VALUES (?, ?, datetime('now'))
@@ -75,6 +86,7 @@ class SQLiteService:
 
     async def get(self, table: str, key: str) -> Optional[dict]:
         """按主键获取一条缓存记录。"""
+        table = self._validate_table(table)
         col = self._pk_column(table)
         async with self._get_db() as db:
             async with db.execute(f"SELECT data FROM {table} WHERE {col} = ?", (key,)) as cursor:
@@ -85,6 +97,7 @@ class SQLiteService:
 
     async def list_all(self, table: str) -> List[dict]:
         """获取某表全部缓存记录。"""
+        table = self._validate_table(table)
         async with self._get_db() as db:
             async with db.execute(f"SELECT data FROM {table}") as cursor:
                 rows = await cursor.fetchall()

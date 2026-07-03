@@ -27,21 +27,27 @@ class AuditMiddleware(BaseHTTPMiddleware):
     def _log_request(self, request: Request):
         log = {
             "timestamp": datetime.now().isoformat(),
+            "level": "REQUEST",
             "method": request.method,
-            "path": str(request.url),
+            "path": str(request.url.path),
+            "query_params": str(request.query_params),
             "client": request.client.host if request.client else "unknown",
+            "user_agent": request.headers.get("user-agent", "unknown"),
         }
-        self._write_log("REQUEST", log)
+        self._write_log(log)
 
     def _log_response(self, request: Request, response: Response):
         log = {
             "timestamp": datetime.now().isoformat(),
-            "path": str(request.url),
+            "level": "RESPONSE",
+            "path": str(request.url.path),
             "status_code": response.status_code,
+            "content_length": response.headers.get("content-length", 0),
         }
-        self._write_log("RESPONSE", log)
+        self._write_log(log)
 
-    def _write_log(self, level: str, data: dict):
+    def _write_log(self, data: dict):
+        """写入结构化 JSON 日志"""
         AUDIT_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
         with open(AUDIT_LOG_PATH, "a", encoding="utf-8") as f:
-            f.write(f"{level}: {json.dumps(data, ensure_ascii=False)}\n")
+            f.write(json.dumps(data, ensure_ascii=False) + "\n")

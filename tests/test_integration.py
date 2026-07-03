@@ -74,7 +74,7 @@ class TestIntegration:
         data = response.json()
         assert "metrics" in data["data"]
         assert "version" in data["data"]
-        assert data["data"]["version"] == "4.0.0"
+        assert data["data"]["version"] == "4.1.0"
 
     async def test_sync_dry_run(self, client):
         """同步 dry-run 返回成功。"""
