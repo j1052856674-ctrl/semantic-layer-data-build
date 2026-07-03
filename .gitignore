@@ -1,0 +1,23 @@
+# 运行时数据（缓存、日志、暂存区）—— 可丢弃，不跟踪
+runtime/
+
+# Registry 编译产物（兼容保留，防止重复）
+build/semantic-registry/
+__pycache__/
+
+# 生产数据 / 业务方案 / 具体表字段证据：默认不上传 GitHub
+data/domains/
+data/mappings/table-cards/
+data/semantic-registry/
+data/governance/atomic-layer-table-review-*.md
+data/governance/recommended-atomic-table-list-*.md
+data/governance/field-ambiguity-register.md
+data/governance/runtime-scope-contract.md
+data/governance/pending-decisions.md
+
+# 项目状态与过程记录可能含真实表名、字段名、业务口径：默认不上传
+progress.md
+findings.md
+task_plan.md
+memory-hub/status/
+memory-hub/reviews/

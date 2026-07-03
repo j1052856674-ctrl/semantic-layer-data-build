@@ -1,0 +1,484 @@
+logical_id: table.mb.vip_history_purchase
+logical_name: 会员（超级会员）历史购买退费成功开通续费表
+aliases: []
+physical_instances:
+- physical_name: lx_dws.dws_txn_all_cash_vip_order_detail_di
+  engine: starrocks
+  database: lx_dws
+  partition_field: 无分区/待确认
+  role: primary
+fields:
+- name: fuid
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户UID
+- name: fdate
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 数据日期
+- name: fbusiness_department_id
+  type: int
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 业务部门ID
+- name: fsku_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户sku
+- name: forder_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单类型
+- name: fsale_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 交易类型
+- name: forder_state
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单状态
+- name: forder_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 订单ID
+- name: ftotal_amount
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 订单总金额（分）
+- name: fmax_fq_num
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 分期数
+- name: factual_year_ratio
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 折后利率(废弃)
+- name: ftotal_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 服务费
+- name: life_fz
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: lifecycle_分子
+- name: life_fm
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: lifecycle_分母
+- name: fprivilege_id
+  type: int
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 特权卡ID(废弃）
+- name: fprivilege_total_quota
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 特权卡总额度
+- name: fprivilege_use_quota
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 特权卡使用额度
+- name: fpolicy_order_status
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 理赔状态
+- name: fprivilege_num
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 特权卡ID
+- name: ftotal_gross_amt
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 扣折损扣坏账经营毛利（分）
+- name: fcash_price
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 现金定价
+- name: fcash_price_range
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 现金定价区间
+- name: factual_year_ratio_r
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 折后利率
+- name: fsku_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 会员类型名称
+- name: fdata_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 数据类型:会员周期内下单订单/开通超级会员订单
+- name: fstatus
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 会员状态
+- name: fbusiness_own
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单业务归属
+- name: fcreate_time
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单创建时间
+- name: fvalid_start_time
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 会员起效时间
+- name: fvalid_end_time
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 会员失效时间
+- name: fexpect_take_amount_no_vat_latest
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 订单TR分子（元）
+- name: fnew_loaning_amount
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 订单TR分母（元）
+- name: fannual_rate
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 融资利率
+- name: fdis_cost
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 用券成本（会员订单为使用会员专属特权卡成本）
+- name: fcreate_rr_level_dayily
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 下单时日维度RR评级
+- name: fcreate_rr_level_monthly
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 下单时月维度RR评级
+- name: flepay_xiaofei_price_new
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 乐花卡消费定价
+- name: fetl_time
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 调度时间
+- name: fnew_regular_user_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 新老客分层-二级
+- name: fnew_regular_user_detail_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 新老客分层-一级
+- name: forder_rr_level_day_1p5
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 日维度RR(最新版本)
+- name: forder_rr_level_mon_1p5
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 月维度RR(最新版本)
+- name: fmain_rr_tag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当日RR分层辅助标签
+- name: fmain_rr_group
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: RR粗分类
+- name: fvip_order_close_date
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 会员关单时间
+- name: frefund_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 退费类型
+- name: fbefore_year_ratio
+  type: string
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 折前利率
+- name: fvip_discount_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 超级会员用券类型
+- name: fcust_prime_level
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 客户基础分层类别
+- name: fproduct_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 超级会员产品名称
+- name: f_jsjq_source
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: jsonq来源标识
+- name: fis_chose_auto_flag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否续费
+- name: frenewal_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 续费时间
+- name: fcurrent_overdue_day
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 逾期天数
+- name: fpay_way
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 支付方式
+- name: fis_vip_user_valid_flag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前会员是否生效中
+- name: ffl_cost
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 福禄成本
+- name: fif_fprivile_flag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否有特权卡(计算虚拟成本)
+- name: fif_cdk_flag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否有实体券(计算实体成本)
+- name: forder_source
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单来源1用户页面下单 2现金下单 3自动续费订单 4借得到订单
+- name: fnew_first_level_user_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 消金新版新老用户一级分层v3
+- name: fnew_second_level_user_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 消金新版新老用户二级分层v3
+- name: fif_use_vou_priv
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否使用金融权益
+- name: fcust_lc_segment
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 字段1
+- name: fcust_lc_segment_detail
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 字段2
+- name: fproduct_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 产品分类id 1000超级会员 2000金猪 5000礼品卡
+- name: fxfjr_new_user_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 新老客新分层
+- name: f2nd_approve_time
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 二审通过时间
+- name: fpocket_auth_time
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 授信时间
+- name: ffirst_channel_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 一级授信渠道
+- name: fsecond_channel_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 二级授信渠道
+- name: flag_gap_grp_detail
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: gap资产二级分类
+- name: frefund_flag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否退费
+- name: frefund_amount
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 退款金额（分）
+- name: fhist_order_amount
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 历史成交过订单金额（分）
+- name: factual_order_amount
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 实际成交订单金额（分）
+- name: fclose_source
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 关单来源
+- name: cust_prime_price_level_detail
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 新用户分层细分
+- name: fshare_holder
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 投资客
+- name: frefund_time
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 退款时间
+- name: fif_yqq_risk_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否yqq风险缓释 1是0否
+- name: fvip_order_business_line
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 业务类型
+- name: fpay_way_desc
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 支付方式描述
+- name: fbef_refund_repay_status_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 退款前还款状态
+- name: frefund_type_detail_close_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 退款类型描述-是否关单
+- name: frefund_type_detail_refund_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 退款类型描述-是否退费
+- name: fclose_amount
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 关单金额（分）
+- name: frefund_to_user_amount
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 退还用户金额（分）
+- name: frepay_status_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 还款状态
+- name: frepaid_principal_amount
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 已还本金(包含部分还（分）
+- name: fbatch_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 批次id
+- name: frefund_state
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 退款状态
+- name: foperate_min
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 退费操作人
+- name: faccount_date
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 成交日期
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

@@ -1,0 +1,204 @@
+logical_id: table.eco.order_scene
+logical_name: 订单场景流水表
+aliases: []
+physical_instances:
+- physical_name: dp_fk_cm_mart.jy_order_scenes_new_driver_2
+  engine: hive
+  database: dp_fk_cm_mart
+  partition_field: f_p_date
+  role: primary
+fields:
+- name: forder_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 订单号
+- name: fuid
+  type: int
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户ID
+- name: f_p_date
+  type: date
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 分区日期
+- name: fcreate_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 订单创建时间
+- name: f_month
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 月份(YYYY-MM)
+- name: prod
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 产品大类
+- name: prod_2
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 产品子类
+- name: fscene_tag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 场景标签
+- name: rej_tag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 拒绝标签
+- name: rej_tag_all
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 全流程拒绝标签
+- name: total_amount
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 放款金额（元）
+- name: order_actual_year_ratio
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 实际年化利率
+- name: moa
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 账龄(月)
+- name: fq_num
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 分期数
+- name: forder_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单类型
+- name: fsale_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 销售类型
+- name: pd
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: PD分数
+- name: pd3_label
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: PD3标签
+- name: is_first_trade_order
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否首笔订单
+- name: mob
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: month on book
+- name: order_channel_tag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 渠道标签
+- name: max_dpd_90d
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 90天内最大逾期天数
+- name: history_max_overdue_day
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 历史最大逾期天数
+- name: first_order_date
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 首单日期
+- name: forder_state
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单状态
+- name: fapproval_result_1/2/3
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 一审/二审/三审结果
+- name: fapproval_result_1_final
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 最终一审结果
+- name: fuser_tag_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户标签类型
+- name: fage
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 年龄
+- name: productcode
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 产品编码
+- name: subproductcode
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 子产品编码
+- name: offline_order_asset_flag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 线下资产标记
+- name: asset_flag_cassie
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: Cassie资产标记
+- name: trans_prob
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 交易概率分数
+- name: xin_person_credit_szan_model1_score_db
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 信用评分1
+- name: xin_person_credit_szan_model2_score_db
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 信用评分2
+- name: lx_ss_szan_model_score1_60d
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 评分卡1(60天)
+- name: lx_ss_szan_model_score2_30d
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 评分卡2(30天)
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

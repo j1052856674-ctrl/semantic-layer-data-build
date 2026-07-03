@@ -1,0 +1,134 @@
+logical_id: table.crd.credit_limit
+logical_name: 授信-各类型额度基础表
+aliases: []
+physical_instances:
+- physical_name: lx_dwd.dwd_rsk_all_credit_detail_df
+  engine: hive
+  database: lx_dwd
+  partition_field: f_p_date
+  role: primary
+fields:
+- name: fuid
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户id
+- name: fcard_type
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 额度类型
+- name: fcreate_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 额度创建时间
+- name: fcredit_card_type
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 额度卡类型id
+- name: fcredit_card_type_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 额度卡名称
+- name: fcredit_limit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 固定额度（分）
+- name: fec_credit_limit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 乐卡-电商专享额度（分）
+- name: fec_temp_credit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 乐卡-有效电商专享临时额度（分）
+- name: fetl_time
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 跑批时间
+- name: ftemp_credit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 有效通用临时额度（分）
+- name: fusable_credit_limit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 总已用额度（分）
+- name: fusable_goods_credit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 消费已用额度（分）
+- name: fusable_pocket_credit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 取现已用额度（分）
+- name: fval_credit_limit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 总可用额度（分）
+- name: f_p_date
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 分区时间（格式：yyyy-MM-dd）
+- name: fpocket_limit_rate
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 用户乐卡取现比例
+- name: foriginal_limit
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户初始额度
+- name: fauth_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 审核方式（0-???,1-????,2-????）
+- name: fcredit_level
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 额度级别
+- name: fuser_auth_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 用户认证时间
+- name: ffrozen_credit_limit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 冻结额度（分）
+- name: ffrozen_credit_limit_real
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 真实冻结额度（分）
+- name: ftemp_credit_begin_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 临时额度开始时间
+- name: ftemp_credit_end_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 临时额度结束时间
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

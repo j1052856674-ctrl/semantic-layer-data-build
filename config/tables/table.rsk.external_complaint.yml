@@ -1,0 +1,264 @@
+logical_id: table.rsk.external_complaint
+logical_name: 外部投诉工单表
+aliases: []
+physical_instances:
+- physical_name: dp_kf_mart.t_newticket_external_all
+  engine: starrocks
+  database: dp_kf_mart
+  partition_field: null
+  role: primary
+fields:
+- name: foperate_share
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 共享唯一字符串(同名生成)
+- name: fticket_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 工单号(同名生成)
+- name: fcategory_bx_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 表象树分类id(同名生成)
+- name: fcomplete_path
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 表象树(同名生成)
+- name: flevel_1
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 一级分类(同名生成)
+- name: flevel_2
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 二级分类(同名生成)
+- name: flevel_3
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 三级分类(同名生成)
+- name: flevel_4
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 四级分类(同名生成)
+- name: flevel_5
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 五级分类(同名生成)
+- name: flevel_6
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 六级分类(同名生成)
+- name: flevel_7
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 七级分类(同名生成)
+- name: flevel_8
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 八级分类(同名生成)
+- name: fuid
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户在公司唯一id
+- name: fcreate_source
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 创建来源(同名生成)
+- name: ftousu_zhuti_reb
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 投诉主体(同名生成)
+- name: ftousu_channel_reb
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 投诉渠道(同名生成)
+- name: fcase_type_reb
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 案件类型(同名生成)
+- name: fseverity_reb
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 严重程度(同名生成)
+- name: fdescription
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 描述(同名生成)
+- name: fcreator
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 创建人(同名生成)
+- name: fcreate_time
+  type: timestamp
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 创建时间
+- name: fhandler_seat
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 处理人min(同名生成)
+- name: fnew_time
+  type: timestamp
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 最新处理时间(同名生成)
+- name: fticket_status
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 工单状态(同名生成)
+- name: fis_hj
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: '是否和解: 1明确和解/2和解/3明确未和解/4未和解/5联系上未定/6未联系上未定(同名生成)'
+- name: fschema_accepted_degree
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 方案接受度(同名生成)
+- name: fhj_final
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否和解(同名生成)
+- name: fcustomer_name
+  type: string
+  semantic_type: 自由文本
+  pii_level: L2 弱PII
+  description: 客户名称(同名生成)
+- name: fcreator_jg
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 建单人架构(同名生成)
+- name: fhandler_jg
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 处理人架构(同名生成)
+- name: fcontact_cnt
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 联系人数量(同名生成)
+- name: ffirst_contact_time
+  type: timestamp
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 首次联系时间(同名生成)
+- name: fis_contact_first
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 首联情况(同名生成)
+- name: ffinal_contact_time
+  type: timestamp
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 末次联系时间(同名生成)
+- name: fis_contact_final
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: esr_timetable(同名生成)
+- name: fis_count_hj
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: esr_通用字段表(同名生成)
+- name: fcreate_process
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: esr_通用字段表(同名生成)
+- name: fprocess_result
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 处理结果(同名生成)
+- name: forder_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 订单ID
+- name: fnew_case_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 案件类型(同名生成)
+- name: fis_zfj
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否资方件(同名生成)
+- name: fis_count_sla
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否计入sla(同名生成)
+- name: fuser_requirement
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 诉求聚合(同名生成)
+- name: fpath_cate
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 问题/咨询(同名生成)
+- name: fcate_level_1
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 描述路径第1级(同名生成)
+- name: fcate_level_2
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 二级业务分类(同名生成)
+- name: fcate_level_3
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 分类三级(同名生成)
+- name: fcate_level_4
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 分类四级(同名生成)
+- name: fchannel_group
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 站内外分组(同名生成)
+- name: fetl_time
+  type: timestamp
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: ETL时间
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

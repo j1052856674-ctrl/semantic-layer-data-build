@@ -1,0 +1,12 @@
+logical_id: rule.test.test_001
+name: ''
+sql: SELECT * FROM test
+description: 测试规则
+tables:
+- table.test.test
+fields:
+- id
+status: draft
+version: 1.0.0
+created_at: '2026-07-03T16:06:55.777183'
+updated_at: '2026-07-03T16:06:55.777183'

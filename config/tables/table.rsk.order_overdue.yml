@@ -1,0 +1,139 @@
+logical_id: table.rsk.order_overdue
+logical_name: 订单级逾期标签表
+aliases: []
+physical_instances:
+- physical_name: dp_jckx_mart.rmodel3_loanin_order_risk_label
+  engine: hive
+  database: dp_jckx_mart
+  partition_field: f_p_date
+  role: primary
+fields:
+- name: forder_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 订单号
+- name: fuid
+  type: int
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户ID
+- name: f_p_date
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 分区日期
+- name: forder_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单类型
+- name: is_pass
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否通过
+- name: ffpd_rec
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: FPD记录
+- name: fdpd_rec
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: DPD记录
+- name: is_fpd1
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: FPD1标签
+- name: is_fpd3
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: FPD3标签
+- name: is_fpd7
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: FPD7标签
+- name: is_fpd15
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: FPD15标签
+- name: is_fpd30
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: FPD30标签
+- name: is_fpd60
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: FPD60标签
+- name: mob2_ever30_bmg
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: Mob2曾逾期30+
+- name: mob3_ever30_bmg
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: Mob3曾逾期30+
+- name: mob4_ever30_bmg
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: Mob4曾逾期30+
+- name: mob5_ever30_bmg
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: Mob5曾逾期30+
+- name: mob6_ever30_bmg
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: Mob6曾逾期30+
+- name: mob7_ever30_bmg
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: Mob7曾逾期30+
+- name: mob8_ever30_bmg
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: Mob8曾逾期30+
+- name: mob9_ever30_bmg
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: Mob9曾逾期30+
+- name: mob10_ever30_bmg
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: Mob10曾逾期30+
+- name: mob11_ever30_bmg
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: Mob11曾逾期30+
+- name: mob12_ever30_bmg
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: Mob12曾逾期30+
+- name: fetl_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: ETL时间
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

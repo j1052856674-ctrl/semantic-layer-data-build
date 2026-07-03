@@ -1,0 +1,269 @@
+logical_id: table.bli.user_bill
+logical_name: 用户账单宽表
+aliases: []
+physical_instances:
+- physical_name: dp_fk_mart.fkfx_order_backtrack_day
+  engine: hive
+  database: dp_fk_mart
+  partition_field: null
+  role: primary
+- physical_name: dp_fk_mart.fkfx_order_backtrack_day
+  engine: starrocks
+  database: dp_fk_mart
+  partition_field: null
+  role: secondary
+fields:
+- name: fdate
+  type: date
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 时间
+- name: forder_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 订单id
+- name: fuid
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户在公司唯一id
+- name: fcapital
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 账单表贷款金额
+- name: forder_capital
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单表贷款金额
+- name: fis_create_repay
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 观察当月生成账单,当月就还款
+- name: fcreate_repay_capital
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 观察当月生成账单,当月就还款金额
+- name: fis_same_createpay_firstpay
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 账单生成当月和首个还款日是否在同一个月份
+- name: frepay_create_time
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 账单生成日期
+- name: fcurrent_month_repay
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当月还款
+- name: fcurrent_month_repay_total
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当月还款金额(去除减免)
+- name: fcurrent_overdue_day
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前逾期天数, 逾期已还的值是0
+- name: fcurrent_first_overdue_day
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前首个账单逾期天数
+- name: fcurrent_left_fcapital
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前剩余本金
+- name: fcurrent_is_delay
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前是否延期
+- name: fcurrent_repay_overdue_day
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前账单最大逾期天数,含逾期已还天数
+- name: fetl_time
+  type: timestamp
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: ETL时间
+- name: fcurrent_overdue_captial
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前逾期本金
+- name: fcurrent_left_handle_fee
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前待还手续费
+- name: fcurrent_left_fee
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前待还服务费
+- name: fcurrent_left_manage_fee
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前待还管理费
+- name: fcurrent_left_penalty
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前剩余罚息
+- name: fcurrent_bfhk_capital
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前未入账部分回款本金
+- name: fcurrent_bfhk_fee
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前未入账部分回款费用
+- name: fcurrent_bfhk_penalty
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前未入账部分回款罚息
+- name: fhistory_first_overdue_day
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 历史首个账单逾期天数
+- name: fday_payed_capital
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当日还款本金
+- name: fday_payed_total
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当日还款金额(去除减免)
+- name: fhistory_overdue_index
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 历史最大逾期账期
+- name: fcurrent_overdue_index
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前逾期账期
+- name: fmax_repay_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 订单最大应还款日期
+- name: fclear_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 结清日期
+- name: fbefore_clear_flag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否提前结清 1：是 0：否 最后一期实还日期大于起息日期
+- name: fpayed_index
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 已还账期
+- name: fcurrent_left_index
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 剩余未还账期
+- name: ffirst_repay_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 订单第一期应还款日期
+- name: ftwo_repay_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 订单第二期应还款日期
+- name: fcurrent_two_overdue_day
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前第二个账单逾期天数
+- name: fhistory_two_overdue_day
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 历史第二个账单逾期天数
+- name: fthree_repay_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 第三期应还日期
+- name: fcurrent_three_overdue_day
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前第三个账单逾期天数
+- name: fhistory_tthree_overdue_day
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 历史第三个账单逾期天数
+- name: ffour_repay_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 第四期应还日期
+- name: fcurrent_four_overdue_day
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前第四个账单逾期天数
+- name: fhistory_four_overdue_day
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 历史第四个账单逾期天数
+- name: fannual_rate
+  type: string
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 合同定价，优惠后年化利率
+- name: fis_day_reapy
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单当日是否有应还1:是0:否
+- name: fday_repay_capital
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当日应还本金
+- name: fis_day_repay_overdue
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单当日应还是否逾期1:是0:否
+- name: f_p_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 分区日期，注意取截止昨天数据，需限制分区是今天
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

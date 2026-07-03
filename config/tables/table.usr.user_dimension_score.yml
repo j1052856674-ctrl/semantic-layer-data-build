@@ -1,0 +1,109 @@
+logical_id: table.usr.user_dimension_score
+logical_name: 用户维度评分宽表
+aliases: []
+physical_instances:
+- physical_name: dp_jckx_mart.rmodel3_daily_user_dz_score
+  engine: hive
+  database: dp_jckx_mart
+  partition_field: f_p_date
+  role: primary
+fields:
+- name: fuid
+  type: bigint
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户ID
+- name: f_p_date
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 分区日期
+- name: pdv6
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: PDv6分数(Mob6)
+- name: pdv6_mob12
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: PDv6分数(Mob12)
+- name: jq_pdv6
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 极速PDv6
+- name: czkq_pdv6
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 持卡客群PDv6
+- name: ptkq_pdv6
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 平台客群PDv6
+- name: yzkq_pdv6
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 优质客群PDv6
+- name: tykq_pdv6
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 通用客群PDv6
+- name: fpd7_base
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: FPD7基准分
+- name: fpd30_base
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: FPD30基准分
+- name: mob3ever30_base
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: Mob3 ever30基准分
+- name: mob4ever30_base
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: Mob4 ever30基准分
+- name: pdv7
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: PDv7分数
+- name: pdv8
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: PDv8分数
+- name: jisu_pd_v8
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 极速PDv8
+- name: pdv9
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: PDv9分数
+- name: js_jdd_fpd30_base_score
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 极速借贷FPD30基准
+- name: mob2_ever7_score_v2
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: Mob2 ever7评分v2
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

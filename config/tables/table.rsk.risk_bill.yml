@@ -1,0 +1,544 @@
+logical_id: table.rsk.risk_bill
+logical_name: 风控账单宽表
+aliases: []
+physical_instances:
+- physical_name: dp_fk_mart.fkfx_repay_detail
+  engine: hive
+  database: dp_fk_mart
+  partition_field: null
+  role: primary
+fields:
+- name: frepay_id
+  type: string
+  semantic_type: 主键标识
+  pii_level: L0 普通
+  description: 账单号
+- name: forder_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 订单号
+- name: fuid
+  type: bigint
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户id
+- name: fsub_order_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 衍生类型
+- name: frepay_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 还款类型
+- name: frepay_index
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 账单序号
+- name: frepay_state
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 还款状态
+- name: fsub_repay_state
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 还款衍生状态
+- name: fcreate_time
+  type: timestamp
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 账单创建时间
+- name: forig_interest_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 原始起息日
+- name: forig_repay_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 原始还款日
+- name: finterest_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 约定起息日
+- name: frepay_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 约定还款日
+- name: fpenalty_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 罚息起息日
+- name: fratio
+  type: int
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 随意还服务费日费率
+- name: foverdue_ratio
+  type: int
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 罚息日费率
+- name: faccount_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 实际还款日
+- name: fcapital
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 应还本金(分)
+- name: fmon_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 应还服务费(分)
+- name: fhandle_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 应还手续费(分)
+- name: fpayed_capital
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 已还本金(分)
+- name: fpayed_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 已还服务费(分)
+- name: fpayed_penalty
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 已还罚息(分)
+- name: fpayed_total_overdue
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 还款时的逾期天数
+- name: fpayed_overdue
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 已还逾期天数
+- name: fpayed_handle_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 已还手续费(分)
+- name: fh_reduce_capital
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 已废弃，已还人工减免本金(分)
+- name: fh_reduce_mon_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 已废弃，已还人工减免服务费(分)
+- name: fh_reduce_penalty
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 已废弃，已还人工减免罚息(分)
+- name: fd_reduce_capital
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 已废弃，已还优惠券减免本金(分)
+- name: fd_reduce_mon_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 已废弃，已还优惠券减免服务费(分)
+- name: fd_reduce_penalty
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 已废弃，已还优惠券减免罚息(分)
+- name: fpayed_remit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 已还服务费自身减免(分)
+- name: fpayed_trans_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 还款事务单号
+- name: fpayed_trans_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 还款支付类型
+- name: fpayed_pay_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 还款支付平台
+- name: fpayed_trade_no
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 还款支付单号
+- name: fpayed_account_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 还款流水记账日
+- name: fpayed_account_time
+  type: timestamp
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 还款流水记账时间
+- name: frepay_capital
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 待还本金
+- name: frepay_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 待还服务费
+- name: frepay_penalty
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 待还罚息
+- name: frepay_overdue
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 当前逾期天数
+- name: frepay_handle_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 待还手续费
+- name: fdelay_mon
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 延期月数
+- name: fdelay_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 延期服务费(分)
+- name: fdelay_total_overdue
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 延期时的逾期天数
+- name: fdelay_overdue
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 延期支付逾期天数
+- name: fdelay_penalty
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 延期支付罚息(分)
+- name: fdelay_remit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 延期服务费自身减免(分)
+- name: fdelay_trans_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 延期事务单号
+- name: fdelay_pay_type
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 延期支付平台
+- name: fdelay_trade_no
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 延期第三方流水号
+- name: fdelay_account_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 延期流水记账日
+- name: fdelay_account_time
+  type: timestamp
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 延期流水记账时间
+- name: ffinance_type
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 还款资金流类型 0-未知 1-实际现金流 2-虚拟现金流
+- name: fimmediately_payed_capital
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 账单分期直还金额(分)
+- name: frelation_order_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 关联订单号
+- name: finner_flag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 内部标识
+- name: fetl_time
+  type: timestamp
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 数据更新时间
+- name: fcredit_line_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 专项额度
+- name: fmanage_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 管理费
+- name: fdelay_manage_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 延期管理费
+- name: fmanage_ratio
+  type: int
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 管理费费率
+- name: fdelay_manage_ratio
+  type: int
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 延期管理费费率
+- name: fpayed_manage_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 已还管理费
+- name: frepay_manage_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 待还管理费
+- name: freduced_amount
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 减免
+- name: freduced_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 减免服务费
+- name: factual_payed_breach_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 提前还款违约金（按日计息+违约金）
+- name: frepay_reduced_amount
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 下单时减免,仅在本金对齐情况下计算
+- name: fbusiness_scence_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 还款场景
+- name: fbfhk_capital
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 部分还款减免本金
+- name: fbfhk_total_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 部分还款减免服务费
+- name: fbfhk_penalty
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 部分还款减免罚息
+- name: factual_payed_capital
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 用户实还本金(真金白银)
+- name: factual_payed_mon_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 用户实还服务费(真金白银)
+- name: factual_payed_manage_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 用户实还管理费(真金白银)
+- name: factual_payed_handle_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 用户实还手续费(真金白银)
+- name: factual_payed_penalty
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 用户实还罚息(真金白银)
+- name: freceivable_capital
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 减免后已还本金
+- name: freceivable_mon_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 减免后已还服务费
+- name: freceivable_manage_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 减免后已还管理费
+- name: freceivable_handle_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 减免后已还手续费
+- name: freceivable_penalty
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 减免后已还逾期费
+- name: fpenalty
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 应还罚息
+- name: fbfhk_reduced_capital
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 部分还款入账本金
+- name: fbfhk_reduced_total_fee
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 部分还款入账利息
+- name: fbfhk_reduced_penalty
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 部分还款入账罚息
+- name: fcoupon_reduce_amt
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 还款券减免
+- name: fcuishou_reduce_amt
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 催收减免
+- name: ffk_reduce_amt
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 风控减免
+- name: fadvance_repay_reduce_amt
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 提前还款减免
+- name: fpart_advance_reduce_amt
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 部分提前还款减免
+- name: fpostpone_reduce_amt
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 延期减免
+- name: fdebt_restruct_reduce_amt
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 债务重组减免
+- name: fsystem_reduce_amt
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 系统减免
+- name: fadvance_repay2_reduce_amt
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 提前结清二期减免
+- name: foverdue_reduce_amt
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 逾期重组减免
+- name: fhg_reduce_amt
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 催收合规与策略联合减免
+- name: fbftk_reduce_amt
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 部分退还减免
+- name: fbill_date
+  type: date
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 出账日期
+- name: fdod_create_time
+  type: timestamp
+  semantic_type: 时间
+  pii_level: L0 普通
+  description: 订单下单时间
+- name: fcapital_v0
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 随借随还初始版还款计划应还本金
+- name: fmon_fee_v0
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L1 业务敏感
+  description: 随借随还初始版还款计划应还服务费
+- name: fpartition_account_date
+  type: string
+  semantic_type: 分区字段
+  pii_level: L0 普通
+  description: 分区字段，订单结清或关单时间；2025年5月之前结清或者关单的订单时间作为分区日期，比如24年2月20号为'2024-02-20'，18年1月1号之前的订单均为'2017-12-31'；除上述订单对应账单外，其他账单分区均为'2999-12-31'
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

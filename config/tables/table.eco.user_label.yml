@@ -1,0 +1,684 @@
+logical_id: table.eco.user_label
+logical_name: 电商业务-用户标签集合表
+aliases: []
+physical_instances:
+- physical_name: lx_dws.dws_usr_eco_user_label_df
+  engine: starrocks
+  database: lx_dws
+  partition_field: 无分区/待确认
+  role: primary
+- physical_name: lx_dws.dws_usr_eco_user_label_df
+  engine: hive
+  database: lx_dws
+  partition_field: 无分区/待确认
+  role: secondary
+fields:
+- name: fuid
+  type: bigint
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户uid
+- name: fage
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 年龄
+- name: fsex
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 性别（2-女，1-男，0-未知）
+- name: fphone_province
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 手机号省份
+- name: fphone_city
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 手机号城市
+- name: fuser_type_desc
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 用户类型
+- name: fuser_source_name
+  type: varchar(500)
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 获客渠道
+- name: fis_eco_cre_scs
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 是否电商额度用户（Y-是，N-否）
+- name: frc_process_id
+  type: int
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 电商授信流程ID
+- name: frc_process_name
+  type: varchar(500)
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 电商授信类型
+- name: feco_credit_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商授信成功时间
+- name: feco_credit_limit
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商授信额度
+- name: fis_fql_cre_scs
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 是否分期乐额度用户（Y-是，N-否）
+- name: ffql_credit_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 分期乐授信日期
+- name: ffql_credit_limit
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 分期乐授信额度
+- name: fis_fangliang_user
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 是否放量用户（Y-是，N-否）
+- name: fopen_month
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 放量月份
+- name: feco_cust_label
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 用户放量标签
+- name: flast_user_deal_label
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 最新用户成交标签
+- name: fis_repurchase_user
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 是否复购用户（Y-是，N-否）
+- name: fepd_label
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: EPD标签
+- name: fpd_label
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: PD标签
+- name: fec_pricing
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商定价
+- name: fxj_pricing
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 现金定价
+- name: fetl_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: etl审计时间字段
+- name: fuser_type
+  type: varchar(500)
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: AB一级标签
+- name: fuser_type_sub
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: AB二级标签
+- name: fselect_product_group
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 用户选品测试分组
+- name: flast_credit_apply_pass_days
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 最近一次发起授信距今天数
+- name: flast_credit_failed_pass_days
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 最近一次授信失败距今天数
+- name: feco_used_credit_limit
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商已用授信额度
+- name: feco_usable_credit_limit
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商可用额度
+- name: ffql_used_credit_limit
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 分期乐已用授信额度
+- name: ffql_usable_credit_limit
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 分期乐可用额度
+- name: ffql_max_credit_apply_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 最近一次发起分期乐授信时间
+- name: feco_max_credit_apply_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 最近一次发起电商授信时间
+- name: fabtest_group_ids
+  type: varchar(65533)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: AB实验分组ID
+- name: ffql_max_loan_date
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 分期乐最近借钱日期
+- name: frr_level_mon
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 月RR等级
+- name: frr_level_day
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 日RR等级
+- name: feco_last_deal_label
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商上次成交划分标签([0],(0-30],(30-60],(60-90],(90-180],(180-360],(360+]
+- name: ffirst_channel_code
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 凌图一级渠道编码
+- name: ffirst_channel_name
+  type: varchar(1000)
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 凌图一级渠道名称
+- name: fsecond_channel_code
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 凌图二级渠道编码
+- name: fsecond_channel_name
+  type: varchar(1000)
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 凌图二级渠道名称
+- name: fsex_desc
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 性别描述
+- name: fdefault_delivery_address
+  type: varchar(65533)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 用户默认购物使用的地址
+- name: fbill_day
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户出账日
+- name: frepay_day
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户还款日
+- name: fxjdl_flag
+  type: varchar(500)
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否消金导流电商（Y-是，N-否）
+- name: feco_limit_adjust_batchs
+  type: varchar(65533)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商提额批次集合
+- name: flast_open_device_brand
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 用户末次app活跃的操作手机品牌
+- name: flast_open_device_model
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 用户末次app活跃的操作手机型号
+- name: flast_open_device_system
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 用户末次app活跃的操作设备系统
+- name: flast_open_app_version
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 用户末次app活跃的操作APP版本
+- name: ffirst_app_active_date
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 首次APP活跃日期
+- name: flately_app_active_date
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 末次APP活跃日期
+- name: flast_app_active_date
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 上次APP活跃日期(不含T-1日
+- name: fapp_active_label
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: APP活跃标签
+- name: ffirst_eco_liulan_date
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 首次电商浏览日期
+- name: flately_eco_liulan_date
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 末次电商浏览日期
+- name: flast_eco_liulan_date
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 上次电商浏览日期
+- name: feco_liulan_label
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商浏览标签
+- name: fapp_active_in7d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近7天APP活跃天数
+- name: fapp_active_in30d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近30天APP活跃天数
+- name: fapp_active_in60d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近60天APP活跃天数
+- name: feco_liulan_in7d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近7天电商浏览天数
+- name: feco_liulan_in30d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近30天电商浏览天数
+- name: feco_liulan_in60d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近60天电商浏览天数
+- name: fsku_detail_in7d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近7天浏览商详天数
+- name: fsku_detail_in30d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近30天浏览商详天数
+- name: fsku_detail_in60d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近60天浏览商详天数
+- name: feco_search_in7d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近7天电商搜索天数
+- name: feco_search_in30d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近30天电商搜索天数
+- name: feco_search_in60d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近60天电商搜索天数
+- name: fuser_credit_mob
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 授信账龄
+- name: flexin_deal_order_cnt
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 分期乐累计成交单数
+- name: flexin_deal_order_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 分期乐累计成交金额（元）
+- name: feco_total_order_cnt
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商累计下单数
+- name: feco_total_order_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商累计下单金额（元）
+- name: feco_first_order_date
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商首次下单日期
+- name: feco_first_order_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商首次下单金额（元）
+- name: feco_recently_order_date
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商末次下单日期
+- name: feco_recently_order_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商末次下单金额（元）
+- name: feco_total_deal_cnt
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商累计成交次单数
+- name: feco_total_deal_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商累计成交金额（元）
+- name: feco_first_deal_date
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商首次成交日期
+- name: feco_first_deal_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商首次成交金额（元）
+- name: feco_recently_deal_date
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商末次成交日期
+- name: feco_recently_deal_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商末次成交金额（元）
+- name: feco_order_cnt_in30d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近30天下单次数
+- name: feco_deal_cnt_in30d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近30天成交次数
+- name: feco_deal_amount_in30d
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 近30天成交金额（元）
+- name: feco_order_cnt_in60d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近60天下单次数
+- name: feco_deal_cnt_in60d
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 近60天成交次数
+- name: feco_deal_amount_in60d
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 近60天成交金额（元）
+- name: feco_onloan_cnt
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商在贷订单数
+- name: feco_onloan_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商在贷金额（元）
+- name: feco_onloan_flag
+  type: varchar(500)
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否电商在贷（Y-是，N-否）
+- name: flexin_onloan_cnt
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 公司在贷订单数
+- name: flexin_onloan_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 公司在贷金额（元）
+- name: flexin_onloan_flag
+  type: varchar(500)
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否公司在贷（Y-是，N-否）
+- name: flexin_overdue_flag
+  type: varchar(500)
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否逾期（Y-是，N-否）
+- name: flexin_overdue_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 公司逾期本金（元）
+- name: flexin_repay_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 待还本金（元）
+- name: flexin_repay_cnt
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 待还账单数
+- name: fnext_repay_date
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 下个还款日
+- name: flast_repay_date
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 最近一年末次还款日
+- name: flexin_total_repaid_cnt
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 最近一年还款账单数
+- name: flexin_total_repaid_days
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 最近一年还款天数
+- name: flexin_total_repaid_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 最近一年还款金额（元）
+- name: ffql_newold_label
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 分期乐新老标签
+- name: feco_max_deal_date
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商最近（不含T-1日）成交日期
+- name: feco_newold_label
+  type: varchar(500)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商新老标签
+- name: fuser_label_json
+  type: varchar(65533)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 用户标签组合（临时标签）
+- name: fdefault_delivery_province_id
+  type: int
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户收货地址省id
+- name: fdefault_delivery_province_name
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户收货地址省份
+- name: fdefault_delivery_city_id
+  type: int
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户收货地址市id
+- name: fdefault_delivery_city_name
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户收货地址城市
+- name: fdefault_delivery_county_id
+  type: int
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户收货地址区id
+- name: fdefault_delivery_county_name
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户收货地址区县
+- name: feco_rr_level
+  type: varchar(500)
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 电商RR等级
+- name: fstudent_flag
+  type: varchar(500)
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否学生（Y-是，N-否）
+- name: fuser_level
+  type: varchar(500)
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 基于B
+- name: falipay_contract_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 支付宝签约时间
+- name: falipay_contract_flag
+  type: varchar(500)
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 支付宝签约标志（Y-是，N-否）
+- name: fregist_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 用户注册时间
+- name: fds_user_type
+  type: varchar(500)
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 风险用户分层
+- name: fbirthday
+  type: date
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 用户身份证生日
+- name: fcust_type_group_sub
+  type: varchar(60)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商虚拟风险用户分层（新）
+- name: feco_trans_level_2025v1
+  type: varchar(60)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商风险用户分层2025
+- name: fds_cust_whtnew_l1
+  type: varchar(65533)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商用户一级分类V3
+- name: feco_trans_level_2025v2
+  type: varchar(60)
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商风险用户分层2025v2
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

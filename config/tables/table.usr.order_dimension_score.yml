@@ -1,0 +1,119 @@
+logical_id: table.usr.order_dimension_score
+logical_name: 订单维度评分宽表
+aliases: []
+physical_instances:
+- physical_name: dp_jckx_mart.rmodel3_daily_order_dz_score
+  engine: hive
+  database: dp_jckx_mart
+  partition_field: f_p_date
+  role: primary
+fields:
+- name: fuid
+  type: bigint
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户ID
+- name: forder_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 订单号
+- name: f_p_date
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 分区日期
+- name: trans_v6
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 交易评分v6
+- name: trans_v7
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 交易评分v7
+- name: trans_fpd7_v1
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: FPD7交易评分v1
+- name: trans_fpd30_v1
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: FPD30交易评分v1
+- name: trans_fpd7_v2/3/4/5
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: FPD7交易评分v2/3/4/5
+- name: trans_v8
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 交易评分v8
+- name: jisu_trans_v8
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 极速交易评分v8
+- name: trans_v9_lh
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 交易评分v9(乐花)
+- name: jisu_laoke_trans_v9
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 极速老客交易评分v9
+- name: trans_v10_lh
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 交易评分v10(乐花)
+- name: trans_v10_jisu
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 交易评分v10(极速)
+- name: duanjie_trans_v9
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 端借交易评分v9
+- name: trans_sequence_risk_score
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 时序风险评分
+- name: czkq_trans_v7
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 持卡客群交易v7
+- name: ptkq_trans_v7
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 平台客群交易v7
+- name: eco_trans_v7
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商交易v7
+- name: eco_student_trans_score
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商学生交易评分
+- name: jsjq_trans_fpd30
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 极速借贷FPD30
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

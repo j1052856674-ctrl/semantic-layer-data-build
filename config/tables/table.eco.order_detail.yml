@@ -1,0 +1,544 @@
+logical_id: table.eco.order_detail
+logical_name: 电商订单整合宽表
+aliases: []
+physical_instances:
+- physical_name: lx_dwd.dwd_ord_eco_order_detail_df
+  engine: hive
+  database: lx_dwd
+  partition_field: 无分区/待确认
+  role: primary
+- physical_name: lx_dwd.dwd_ord_eco_order_detail_df
+  engine: starrocks
+  database: lx_dwd
+  partition_field: 无分区/待确认
+  role: secondary
+fields:
+- name: forder_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 订单ID
+- name: forder_state
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单状态
+- name: forder_state_desc
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单状态描述
+- name: forder_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单类型
+- name: forder_type_desc
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单类型描述
+- name: fparent_order_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 父订单号
+- name: fsale_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 订单号
+- name: fsale_state
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 电商订单状态
+- name: fsale_state_desc
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 销售状态描述
+- name: fsale_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单子类型
+- name: fsale_type_desc
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单子类型描述
+- name: fuid
+  type: int
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户uid
+- name: fsku_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 商品skuId
+- name: fsku_pic
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 商品图片
+- name: fproduct_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 商品id
+- name: fproduct_info
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 商品信息
+- name: fproduct_spec
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 商品描述
+- name: factive_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 活动id
+- name: factive_property
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 活动标记
+- name: factive_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 活动类型
+- name: fquantity
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 购买数量
+- name: forder_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 订单金额（元）
+- name: forg_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 非渠道价（元）
+- name: freduce_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 订单优惠金额（元）
+- name: ftotal_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 订单金额（支付时金额）（元）
+- name: ftax_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 税费金额（元）
+- name: fpay_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 支付时间
+- name: fpay_way
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 支付方式
+- name: fpay_way_desc
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 支付方式
+- name: fpay_sub_way_desc
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 支付方式细分
+- name: fpay_way_discount_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 支付方式优惠（元）
+- name: freceive_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 收货时间
+- name: freceive_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 送货方式
+- name: fsource_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单来源
+- name: fextra_info
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 额外信息
+- name: fdiscount_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 优惠金额（元）
+- name: fdiscount_id
+  type: int
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 优惠券id
+- name: fec_channel_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 渠道标记
+- name: fec_platform_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 渠道标识
+- name: fcreate_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 创建时间
+- name: fmodify_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 修改时间
+- name: fip_address
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 下单ip
+- name: fusable_limit_before_order
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 下单时可用额度
+- name: f2nd_approve_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 二审（350）通过时间
+- name: forder_deal_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 订单成交（360）时间
+- name: fclose_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 关单（20）时间
+- name: fis_close_after_pay
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否支付后关单
+- name: fclose_after_pay_reason
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 支付后关单原因
+- name: fis_qrsm_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否千人十面命中
+- name: ftotal_firstpay
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 首付金额
+- name: fcommission
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 类目佣金
+- name: fspecial_commission
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 特殊佣金
+- name: fextend_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 扩展金额（元）
+- name: floan_term
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 借款分期数
+- name: fpresale_order_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 预售订单类型
+- name: fis_2nd_approve_pass
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否二审通过
+- name: fcomment_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 评价生成时间
+- name: fcomment_text
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 评价内容
+- name: fproduct_eva
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 商品评分
+- name: fservice_eva
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 服务评分
+- name: ffenqi_eva
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 分期评分
+- name: ftotal_eva
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 总评分
+- name: fappend_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 追评时间
+- name: fappend_comment
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 追评内容
+- name: fclose_memo
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 关单原因
+- name: fclose_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 关单类型
+- name: fisc
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 内部跳转标记
+- name: fosc
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 外部跳转标记
+- name: fsub_channel_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 下单子渠道
+- name: fetl_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: etl审计时间字段
+- name: forder_risk_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 下单时风险等级
+- name: forder_offer_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 下单offer类型
+- name: fcredit_line_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 额度卡类型
+- name: fclose_op
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 关单操作类型
+- name: fuser_close_reason
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户关单原因
+- name: fpop_close_reason
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: POP订单关单原因
+- name: fre_finance_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 融资标志
+- name: fcategory_name1
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 实物类目
+- name: fsku_business_model
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 商品业务模式
+- name: forder_business_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: POP供货价模式
+- name: fpop_supply_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: pop商品供货价（元）
+- name: fbusiness_source
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 商户来源；2001:用户增长部;2002:金融科技部;2003:电商业务部
+- name: flivehouse_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 直播间ID
+- name: forder_zy_good_profit
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 下单时自营商品毛利
+- name: forder_pop_good_profit
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 下单时POP商品毛利
+- name: fvip_parent_order_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 会员开卡关联父订单
+- name: fvip_auto_renew_order
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否会员自动续费订单
+- name: fvip_auto_renew_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 电商订单明细表stored as orc---------antwang -----
+- name: forder_vip_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 下单时是否是VIP用户
+- name: fzy_bshop_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否自营B店
+- name: fph_order_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否普惠订单
+- name: fph_bdagent_code
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 普惠客户经理编码
+- name: Fpop_business_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 下单时POP业务类型
+- name: fsource_type_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 下单来源是单商品还是购物车
+- name: fopen_sence_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 开卡场景标识(Y-是，N-否)
+- name: fgift_card_set_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否礼品卡套装(Y-是，N-否)
+- name: forder_plus_vip_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 下单时是否是plus会员
+- name: fgiftcard_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 礼品卡支付金额（元）
+- name: fstand_order_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否标准订单(Y-是，N-否)，否表示虚拟卡搭售订单
+- name: fyjhx_order_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: ????????(Y-??N-?)
+- name: fgift_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 礼品卡购买金额（元）
+- name: fgift_deal_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 礼品卡成交金额(剔除退卡（元）
+- name: fgift_return_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 下单返超市金金额（元）
+- name: fgift_base_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 下单返超市金促销ID
+- name: fgift_tps_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 下单返超市金批次ID
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

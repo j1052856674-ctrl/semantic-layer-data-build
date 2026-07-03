@@ -1,0 +1,329 @@
+logical_id: table.rsk.collection_call
+logical_name: 催收通话记录表
+aliases: []
+physical_instances:
+- physical_name: lx_dwd.dwd_col_rsk_cdr_sync_common_record_df
+  engine: hive
+  database: lx_dwd
+  partition_field: f_p_date
+  role: primary
+- physical_name: lx_dwd.dwd_col_rsk_cdr_sync_common_record_df
+  engine: starrocks
+  database: lx_dwd
+  partition_field: f_p_date
+  role: secondary
+fields:
+- name: fid
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 自增id
+- name: fsystem_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 0-巨量引擎，1-火山
+- name: fcall_record_seq
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 通话记录序号，同步时生成（全局唯一）
+- name: fsource_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 来源ID
+- name: fagent_ch
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 坐席中文名
+- name: fagent_us
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 坐席英文名
+- name: fanswer_status
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 接听状态，接通/未接通
+- name: farea
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 地区
+- name: fasset_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 资产号
+- name: fasset_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 资产名称
+- name: fbusiness_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 业务类型
+- name: fcall_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 通话ID
+- name: fcall_strategy
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 呼叫策略
+- name: fcall_system
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 呼叫系统
+- name: fcall_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 拨打时间
+- name: fcall_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 名单最新营销组分类
+- name: fcallee
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 被叫电话
+- name: fcaller
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主叫电话
+- name: fcollection_case_status
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 催收案件状态,60正常催收,70暂停催收,90永久停催
+- name: fcompany
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 公司名称
+- name: fcontact_source
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 联系人来源
+- name: fcontact_relation
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 最近一次联系人关系
+- name: fduration
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 通话时长
+- name: fring_time
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 振铃时长
+- name: fhigh_level_id
+  type: bigint
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 组长id
+- name: fhigh_level_cn_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 直属上级中文名
+- name: fhigh_level_en_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 直属上级英文名
+- name: fhigh_level_director_ch
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主管中文名称
+- name: fhigh_level_director_id
+  type: bigint
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 主管id
+- name: fhigh_level_director_us
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主管用户名
+- name: fhung_up_source
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 挂断方式
+- name: fis_show
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 商详页面是否展示(1:不展示;2:展示)
+- name: fmid
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 客户经理id
+- name: fsecond_dept_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 二级部门名称
+- name: foverdue_day
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 逾期天数
+- name: fqueue_code
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 队列码
+- name: fqueue_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 队列名称
+- name: frecord_fastdfs
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 录音OSS文件地址
+- name: frecord_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 记录id
+- name: frecord_url
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 录音地址
+- name: fseq_num
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 录音通话id
+- name: fservice_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 关联的service_id
+- name: ftenant
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 租户
+- name: fuid
+  type: bigint
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户uid
+- name: fexten
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 分机号
+- name: fworker_id
+  type: bigint
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 催员id
+- name: fcustomer_phone_number
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 客户手机号码
+- name: fhangup_cause
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 挂断原因
+- name: fcall_hangup_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 通话挂断时间
+- name: fbiz_param
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 业务入参
+- name: fshare_table_date
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 业务参数(奥丁同步时是CaseID)
+- name: fsync_cdr_es_status
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 是否同步到es(1:已同步2:未同步)
+- name: fsync_trans_status
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 同步到trans状态(1:已同步2:未同步)
+- name: fsync_file_url_status
+  type: bigint
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 同步文件地址状态(1:已同步2:未同步)
+- name: fcreate_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 创建时间
+- name: fmodify_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 修改时间
+- name: fversion
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 版本
+- name: fscene_id
+  type: bigint
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 场景id
+- name: fscene_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 场景类型
+- name: fbiz_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 业务主键
+- name: fetl_time
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: etl时间
+- name: f_p_date
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 分区日期
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

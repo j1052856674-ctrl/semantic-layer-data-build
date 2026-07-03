@@ -1,0 +1,339 @@
+logical_id: table.usr.user_basic_tags
+logical_name: 用户基础信息标签宽表
+aliases: []
+physical_instances:
+- physical_name: dp_fk_mart.dws_usr_all_flag_df
+  engine: starrocks
+  database: dp_fk_mart
+  partition_field: f_p_date
+  role: primary
+- physical_name: lx_dwd.dwd_usr_all_user_flag_df
+  engine: hive
+  database: lx_dwd
+  partition_field: f_p_date
+  role: secondary
+fields:
+- name: uid
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户id
+- name: fname
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 姓名
+- name: fcredit_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 身份证id
+- name: fcredit_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 证件类型
+- name: fage
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 年龄
+- name: fsex
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 性别
+- name: fdomicile_provice
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 籍贯所在省份
+- name: fdomicile_city
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 籍贯所在市
+- name: fdomicile_area
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 籍贯所在县、地区
+- name: fgroup_first_name_new
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 获客渠道一级
+- name: fgroup_second_name_new
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 获客渠道二级
+- name: fgroup_three_name_new
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 获客渠道三级
+- name: fcompany
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 公司名
+- name: fcompany_address
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 工作地址
+- name: fistest_user
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否测试用户
+- name: fis_employee
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否内部员工
+- name: fuser_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 职业类型
+- name: fuser_type_desc
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户职业描述
+- name: fuser_new_tag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 新用户标签
+- name: fpocket_auth_time_first
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 最早授信时间
+- name: fec_auth_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商授信时间
+- name: fduliec_pocket_auth_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 电商专项授信时间
+- name: fmaiya_pocket_auth_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 买吖专项授信时间
+- name: fcash_auth_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 取现授信时间
+- name: fis_bank_auth
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否银行卡验证
+- name: fmoblie_valid
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 手机是否验证
+- name: fbill_day
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 出账日
+- name: fis_lehuka_flag
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 是否开通乐花卡
+- name: fusable_credit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 当前可用额度
+- name: fec_credit_limit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 电商额度
+- name: fle_credit_limit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 乐卡固定额度
+- name: fpocket_credit_limit
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 总取现额度
+- name: fused_credit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 总使用额度
+- name: fcredit_limit
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 总授信额度
+- name: fcurrent_overdue_day
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 当前最大逾期天数
+- name: fhistory_max_overdue_day
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 历史最大逾期天数
+- name: fmob
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 授信mob
+- name: fuser_business_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户分类
+- name: fmoa
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户moa
+- name: fuser_tag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 学生标签
+- name: ffkstudent_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 学生前置标签
+- name: fcollege_level_msg2
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 学历等级
+- name: fjy_flag_v1
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 法人用户标签v1
+- name: fent_status
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 名下在营企业类型
+- name: findustry_category_lvl2
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 行职业标签
+- name: fhouse_flag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 房主标签
+- name: fcar_flag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 车主标签
+- name: fhas_child
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 有子女标签
+- name: income_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 收入来源
+- name: income_date
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 收入判断日期
+- name: income_grp
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 收入区间
+- name: fshare_holder
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 股民标签
+- name: fetl_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: ETL更新时间
+- name: fmarriage_flag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 婚姻标签1-已婚，0-其它
+- name: findustry_category_lvl1
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 一级行职业标签
+- name: fxf_income_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 消费收入来源
+- name: fxf_income_date
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 消费收入判断日期
+- name: fxf_income_score
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 消费收入
+- name: fxf_income_grp
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 消费收入区间
+- name: fjy_income_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 经营收入来源
+- name: fjy_income_date
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 经营收入判断日期
+- name: fjy_income_score
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 经营收入
+- name: fjy_income_grp
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 经营收入区间
+- name: f_p_date
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 分区日期
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

@@ -1,0 +1,584 @@
+logical_id: table.eco.giftcard_order
+logical_name: 用户礼品卡（超市卡）订单宽表
+aliases: []
+physical_instances:
+- physical_name: lx_dws.dws_mk_eco_buy_giftcard_detail_df1
+  engine: starrocks
+  database: lx_dws
+  partition_field: 无分区/待确认
+  role: primary
+- physical_name: lx_dws.dws_mk_eco_buy_giftcard_detail_df
+  engine: hive
+  database: lx_dws
+  partition_field: 无分区/待确认
+  role: secondary
+fields:
+- name: fparent_order_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 父订单id
+- name: fuid
+  type: int
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户id
+- name: fcreate_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 订单时间
+- name: fgift_order_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 礼品卡订单id
+- name: fgift_order_state
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡订单状态
+- name: fgift_sku_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 礼品卡sku_id
+- name: fgift_product_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 礼品卡spu_id
+- name: fgift_fproduct_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡spu名称
+- name: fgift_amount
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 礼品卡价格（元）
+- name: fgift_cdkey_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 礼品卡cdkey
+- name: fgift_rule_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 礼品卡卡号
+- name: fgift_tps_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 礼品卡批次号
+- name: fmain_order_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 主商品订单id
+- name: fmain_order_state
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品订单状态
+- name: fmain_fsku_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 主商品sku_id
+- name: fmain_product_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 主商品spu_id
+- name: fmain_fproduct_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品spu名称
+- name: fmain_amount
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 主商品价格（元）
+- name: fmain_cate_lvl1_code
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品一级类目id
+- name: fmain_cate_lvl1_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品一级类目名称
+- name: fmain_cate_lvl2_code
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品二级类目id
+- name: fmain_cate_lvl2_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品二级类目名称
+- name: fmain_cate_lvl3_code
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品三级类目id
+- name: fmain_cate_lvl3_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品三级类目名称
+- name: fmerch_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 商户id（这几个字段命名错误，实际为供应商，因报表固化，故保留）
+- name: fmerch_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 商户名称（这几个字段命名错误，实际为供应商，因报表固化，故保留）
+- name: fgift_merch_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 礼品卡商户id（这几个字段命名错误，实际为供应商，因报表固化，故保留）
+- name: fgift_merch_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡商户名称（这几个字段命名错误，实际为供应商，因报表固化，故保留）
+- name: fgift_settlement_price
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 礼品卡供货价
+- name: fmain_settlement_price
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 主商品供货价
+- name: fgift_supplier_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 礼品卡供货商id
+- name: fgift_supplier_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡供货商名称
+- name: fgift_supplier_price
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 礼品卡采购价
+- name: fmain_supplier_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 礼品卡供货商id
+- name: fmain_supplier_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡供货商名称
+- name: fmain_supplier_price
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 主商品采购价
+- name: fparent_order_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 该订单类型 组合购买或单独购买
+- name: fchannel_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 渠道用途
+- name: fgift_close_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 礼品卡订单关单时间
+- name: fmain_close_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 主商品订单关单时间
+- name: fmain_loan_account_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 主订单商品生成账单时间
+- name: fcredential_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 消金对应的订单ID
+- name: fgift_total_amount
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 礼品卡订单金额（元）
+- name: fmain_total_amount
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 主商品订单金额（元）
+- name: fgift_amount_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡是否0元单
+- name: fmain_amount_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品是否0元单
+- name: fmain_order_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品订单类型 -- 2025-09-03新增
+- name: fcoupon_order_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 套装中优惠券订单id
+- name: fcoupon_sku_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 套装中优惠券skuid
+- name: fcoupon_amount
+  type: float
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 套装中优惠券金额（元）
+- name: fbusiness_channel_code
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡业务渠道码
+- name: ffirst_business_scene
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡一级场景码
+- name: fsecond_business_scene
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡二级场景码
+- name: fthird_business_scene
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡三级场景码
+- name: fzero_amount_order_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否0元单
+- name: fprize_pkg_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 礼品卡发放奖励包id
+- name: fprize_pkg_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡发放奖励包名称
+- name: fprize_pkg_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡奖励库存类型 0不设置库存 1固定库存 2分时库存
+- name: fprize_pkg_stock_num
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡发放奖励包配置库存（分时库存已聚合 不设置库存的数值为0）
+- name: fprize_pkg_creator
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡发放奖励包创建人
+- name: factivity_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 礼品卡发放活动id
+- name: factivity_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡发放活动名称
+- name: factivity_template_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡发放活动类型（对应的模板类型）
+- name: factivity_creator
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡发放活动创建人
+- name: fpay_way_desc
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡订单支付方式
+- name: fbusiness_channel_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 渠道名称
+- name: ffirst_business_scene_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 一级场景名称
+- name: fsecond_business_scene_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 二级场景名称
+- name: fthird_business_scene_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 三级场景名称
+- name: flexin_overdue_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户是否逾期(Y/N
+- name: fgiftcard_state
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡状态
+- name: fgiftcard_state_desc
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 礼品卡状态描述
+- name: fgift_use_begin_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 礼品卡使用开始时间
+- name: fgift_use_end_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 礼品卡使用结束时间
+- name: fgiftcard_remain_amount
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 礼品卡剩余金额（元）
+- name: fgift_exchange_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 礼品卡兑换时间
+- name: fgift_frozen_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 礼品卡冻结时间
+- name: fgift_unfrozen_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 礼品卡解冻时间
+- name: fgift_expire_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 礼品卡过期时间
+- name: fxj_is_buy_flag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否消金&普惠购买超市卡订单（非活动赠送），默认电商都是购买
+- name: foffer_flow_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否新offer流程（Y：是  N：否）
+- name: fmain_buss_lvl1_code
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品业务中心编码
+- name: fmain_buss_lvl1_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品业务中心名称
+- name: fmain_buss_lvl2_code
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品二级业务中心编码
+- name: fmain_buss_lvl2_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品二级业务中心名称
+- name: fmain_buss_lvl3_code
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品三级业务中心编码
+- name: fmain_buss_lvl3_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 主商品三级业务中心名称
+- name: fafter_sale_off_amount
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 售后核销金额（元）
+- name: fredeem_amount
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 兑换商品金额（元）
+- name: floss_amount
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 亏损金额（正数存储）（元）
+- name: foffer_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 新老offer类型
+- name: foverdue_can_use_flag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户逾期该超市卡是否可用1可用0不可用
+- name: fis_csj_flag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否超市金
+- name: fcard_model
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 卡模式类型，1：固定面额；2：动态面额
+- name: fgift_get_time
+  type: datetime
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 礼品卡领取时间
+- name: fpregift_card_amount
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 礼品卡面额（元）
+- name: fsource_order_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 主订单id（返卡订单关联的原订单id）
+- name: fpre_return_amount
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 返卡金额（单位：元）（元）
+- name: fmk_base_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 返卡促销id
+- name: fmk_activity_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 返卡活动id
+- name: fmk_activity_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 返卡活动名称
+- name: fmk_activity_creator
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 返卡活动创建人
+- name: fmk_event_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 返卡促销名称
+- name: fmk_event_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 返卡促销类型
+- name: fmk_event_type_desc
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 返卡促销活动类型名称
+- name: fmk_event_creator
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 返卡促销创建人
+- name: frefund_flag
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 是否退款
+- name: frefund_amount
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 退款面额（元）
+- name: frefund_time
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 退款时间
+- name: frole_type
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 超市卡类型：0-普通卡；1-主卡；2-副卡
+- name: fmaster_item_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 超市金主卡fitem_id
+- name: fsalve_item_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 超市金副卡fitem_id
+- name: fgift_card_gmv
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 超市卡GMV
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

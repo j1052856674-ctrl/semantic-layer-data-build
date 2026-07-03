@@ -1,0 +1,12 @@
+logical_id: rule.eco.order_trade_success
+name: 交易订单成功/成交判定
+sql: forder_state >= 360
+description: 交易订单中 350 表示二审通过，>=360 才是放款成功/交易成功
+tables:
+- table.eco.order_detail
+fields:
+- forder_state
+status: draft
+version: 1.0.0
+created_at: '2026-07-03T14:23:01Z'
+updated_at: '2026-07-03T14:23:01Z'

@@ -1,0 +1,239 @@
+logical_id: table.bli.order_repay_balance
+logical_name: 订单还款-余额月快照宽表
+aliases: []
+physical_instances:
+- physical_name: dp_jckx_mart.mis_union
+  engine: hive
+  database: dp_jckx_mart
+  partition_field: f_p_mon
+  role: primary
+fields:
+- name: fuser_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 用户类型
+- name: fuid
+  type: int
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 用户ID
+- name: forder_id
+  type: string
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 订单号
+- name: pyear_month
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 当前年月(分区月)
+- name: cyear_month
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 放款年月
+- name: diff_mon
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 距放款月数
+- name: ftotal_borrow
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 总借款金额(分)
+- name: fthis_payed_capital
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 本期已还本金(分)
+- name: fpaying_capital
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 还款中本金(分)
+- name: foverdue_paying_day
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 逾期还款中天数
+- name: foverdue_payed_day
+  type: int
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 逾期已还天数
+- name: repay
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 还款金额(分)
+- name: capital_repay
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 本金还款(分)
+- name: ftotal_num
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 总期数
+- name: cror_tag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: CROR标记
+- name: acre_tag
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: ACRE标记
+- name: forder_type
+  type: int
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 订单类型
+- name: fsub_order_value
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 子订单值
+- name: fclose_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: 关账时间
+- name: fcapital
+  type: bigint
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 本金(分)
+- name: 1st_1_month
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 首期1天还款
+- name: 1st_30_month
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 首期30天还款
+- name: 1st_60_month
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 首期60天还款
+- name: 1st_90_month
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 首期90天还款
+- name: 1st_120_month
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 首期120天还款
+- name: 1st_150_month
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 首期150天还款
+- name: 1st_180_month
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 首期180天还款
+- name: 1st_1_month_bal
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 首期1天余额
+- name: 1st_30_month_bal
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 首期30天余额
+- name: 1st_60_month_bal
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 首期60天余额
+- name: 1st_90_month_bal
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 首期90天余额
+- name: 1st_120_month_bal
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 首期120天余额
+- name: 1st_150_month_bal
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 首期150天余额
+- name: 1st_180_month_bal
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 首期180天余额
+- name: fbusiness_department_id
+  type: int
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 业务部门ID
+- name: fbusiness_department_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 业务部门名称
+- name: fbusiness_one_level_id
+  type: int
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 业务一级ID
+- name: fbusiness_one_level_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 业务一级分类
+- name: fbusiness_two_level_id
+  type: bigint
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 业务二级ID
+- name: fbusiness_two_level_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 业务二级分类
+- name: fbusiness_three_level_id
+  type: bigint
+  semantic_type: 外键引用
+  pii_level: L0 普通
+  description: 业务三级ID
+- name: fbusiness_three_level_name
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 业务三级分类
+- name: fmon_rate
+  type: double
+  semantic_type: 连续数值
+  pii_level: L0 普通
+  description: 月利率
+- name: fetl_time
+  type: timestamp
+  semantic_type: 其他
+  pii_level: L0 普通
+  description: ETL时间
+- name: f_p_mon
+  type: string
+  semantic_type: 离散枚举
+  pii_level: L0 普通
+  description: 分区年月
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+updated_by: system

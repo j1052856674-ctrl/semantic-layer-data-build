@@ -1,0 +1,61 @@
+# ont.entity.order.yml
+# Entity: Order 订单
+
+id: ont.entity.order
+name: 订单实体
+type: Entity
+
+# 关联的逻辑表
+tables:
+  - table.eco.order_detail
+  - table.eco.order_scene
+  - table.eco.giftcard_order
+
+# 关键字段
+key_fields:
+  - forder_id
+
+# 状态机
+states:
+  - id: 20
+    name: 订单关闭
+  - id: 350
+    name: 审核通过
+  - id: 355
+    name: 发货
+  - id: 360
+    name: 订单完成
+  - id: 400
+    name: 等待还款
+  - id: 410
+    name: 逾期
+  - id: 430
+    name: 还款成功
+
+# 关联指标
+metrics:
+  - metric.eco.order_success_rate
+  - metric.eco.order_cancel_rate
+
+# 字段定义
+fields:
+  - name: forder_id
+    type: string
+    description: 订单ID
+  - name: fuid
+    type: int
+    description: 用户uid
+  - name: forder_state
+    type: int
+    description: 订单状态
+  - name: forder_type
+    type: int
+    description: 订单类型
+  - name: forder_amount
+    type: float
+    description: 订单金额（元）
+
+status: active
+version: "1.0.0"
+created_at: "2026-07-03T14:23:01Z"
+updated_at: "2026-07-03T14:23:01Z"
