@@ -21,3 +21,6 @@ findings.md
 task_plan.md
 memory-hub/status/
 memory-hub/reviews/
+
+# 测试报告（运行时生成）
+tests/reports/

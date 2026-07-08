@@ -1,0 +1,13 @@
+{
+  "intent": "aggregate",
+  "entities": [
+    {"text": "成交订单", "normalized": "ont.entity.order"}
+  ],
+  "time_context": {
+    "explicit_time": "昨天",
+    "time_type": "yesterday"
+  },
+  "metrics": ["metric.成交订单数"],
+  "dimensions": [],
+  "confidence": 0.95
+}

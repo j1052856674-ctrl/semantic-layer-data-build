@@ -1,0 +1,16 @@
+{"description": "用户发起或拥有一笔订单/授信交易", "object_type": "Order", "predicate": "places_or_owns", "source": "data/ontology/ontology-model.md", "subject_type": "User"}
+{"description": "订单拥有当前或最终生命周期状态", "object_type": "OrderState", "predicate": "has_state", "source": "data/ontology/ontology-model.md", "subject_type": "Order"}
+{"description": "订单在某观察日的还款/逾期状态", "object_type": "OrderRepaymentSnapshot", "predicate": "has_repayment_snapshot", "source": "data/ontology/ontology-model.md", "subject_type": "Order"}
+{"description": "快照观察某笔订单", "object_type": "Order", "predicate": "observes", "source": "data/ontology/ontology-model.md", "subject_type": "OrderRepaymentSnapshot"}
+{"description": "快照关联用户", "object_type": "User", "predicate": "related_to", "source": "data/ontology/ontology-model.md", "subject_type": "OrderRepaymentSnapshot"}
+{"description": "订单成交后可能生成一组还款账单", "object_type": "RepaymentBill", "predicate": "may_generate", "source": "data/ontology/ontology-model.md", "subject_type": "Order"}
+{"description": "快照可汇总底层账单状态，账单明细来源为 fkfx_repay_detail", "object_type": "RepaymentBill", "predicate": "summarizes", "source": "data/ontology/ontology-model.md", "subject_type": "OrderRepaymentSnapshot"}
+{"description": "订单对应产品、商品、授信产品或产品分类", "object_type": "ProductOffering", "predicate": "uses_product", "source": "data/ontology/ontology-model.md", "subject_type": "Order"}
+{"description": "订单关联商户", "object_type": "Merchant", "predicate": "placed_at", "source": "data/ontology/ontology-model.md", "subject_type": "Order"}
+{"description": "用户在某观察日/加工口径下的画像快照", "object_type": "UserProfileSnapshot", "predicate": "has_snapshot", "source": "data/ontology/ontology-model.md", "subject_type": "User"}
+{"description": "用户风险分层状态", "object_type": "RiskLevelState", "predicate": "has_risk_state", "source": "data/ontology/ontology-model.md", "subject_type": "User"}
+{"description": "订单发生时携带的风控快照", "object_type": "RiskLevelState", "predicate": "has_risk_snapshot", "source": "data/ontology/ontology-model.md", "subject_type": "Order"}
+{"description": "用户会员状态", "object_type": "MembershipState", "predicate": "has_membership_state", "source": "data/ontology/ontology-model.md", "subject_type": "User"}
+{"description": "投诉工单关联用户、订单或账单", "object_type": "User/Order/RepaymentBill", "predicate": "related_to", "source": "data/ontology/ontology-model.md", "subject_type": "ComplaintCase"}
+{"description": "用户收到催收通话", "object_type": "CollectionCallEvent", "predicate": "receives", "source": "data/ontology/ontology-model.md", "subject_type": "User"}
+{"description": "通话事件产生识别结果", "object_type": "CallInsightObservation", "predicate": "has_observation", "source": "data/ontology/ontology-model.md", "subject_type": "CollectionCallEvent"}

@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-06-26T17:45:54",
+  "root": "E:\\语义层数据搭建",
+  "sources": [
+    "data/ontology",
+    "data/mappings",
+    "data/analytics",
+    "data/domains",
+    "data/_ai-routing.md"
+  ],
+  "files": {
+    "ontology_nodes.jsonl": {
+      "record_type": "ontology_nodes",
+      "count": 21
+    },
+    "ontology_edges.jsonl": {
+      "record_type": "ontology_edges",
+      "count": 16
+    },
+    "table_index.jsonl": {
+      "record_type": "table_index",
+      "count": 26
+    },
+    "field_index.jsonl": {
+      "record_type": "field_index",
+      "count": 1656
+    },
+    "metric_index.jsonl": {
+      "record_type": "metric_index",
+      "count": 13
+    },
+    "rule_index.jsonl": {
+      "record_type": "rule_index",
+      "count": 12
+    },
+    "routing_index.jsonl": {
+      "record_type": "routing_index",
+      "count": 33
+    },
+    "join_graph.jsonl": {
+      "record_type": "join_graph",
+      "count": 9
+    },
+    "validation_rules.jsonl": {
+      "record_type": "validation_rules",
+      "count": 12
+    }
+  }
+}

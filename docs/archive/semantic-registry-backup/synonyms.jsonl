@@ -1,0 +1,33 @@
+{"canonical": "ont.entity.user", "aliases": ["用户", "fuid", "uid"]}
+{"canonical": "ont.entity.order", "aliases": ["订单", "交易订单", "授信订单", "订单号", "Order 订单", "Order", "Entity: Order 订单"]}
+{"canonical": "ont.state.order_state", "aliases": ["订单状态", "支付状态", "成交", "关单", "二审", "360状态", "OrderState 订单状态", "OrderState", "State: OrderState 订单状态"]}
+{"canonical": "ont.entity.product_offering", "aliases": ["产品", "商品", "SKU", "SPU", "乐花卡", "乐花借钱", "风控产品", "ProductOffering 产品/商品/授信产品", "ProductOffering", "授信产品", "Entity: ProductOffering 产品/商品/授信产品"]}
+{"canonical": "ont.entity.order + Analytics Dimension", "aliases": ["业务线", "消金", "普惠", "电商"]}
+{"canonical": "ont.state.order_repayment_snapshot", "aliases": ["逾期", "逾期天数", "逾期本金", "剩余本金", "还款", "结清", "账期", "OrderRepaymentSnapshot 订单还款状态日快照", "OrderRepaymentSnapshot", "订单还款状态日快照", "State: OrderRepaymentSnapshot 订单还款状态日快照"]}
+{"canonical": "ont.entity.repayment_bill", "aliases": ["单账单", "账单ID", "bill_id", "frepay_id"]}
+{"canonical": "ont.state.user_profile_snapshot", "aliases": ["用户画像", "年龄", "性别", "地域", "额度", "收入", "UserProfileState 用户画像状态", "UserProfileState", "用户画像状态", "State: UserProfileState 用户画像状态"]}
+{"canonical": "ont.state.risk_level", "aliases": ["风险等级", "风险分层", "RiskLevelState 用户风险分层状态", "RiskLevelState", "用户风险分层状态", "State: RiskLevelState 用户风险分层状态"]}
+{"canonical": "ont.state.membership / ont.entity.order", "aliases": ["会员", "VIP", "开卡", "续费", "退费"]}
+{"canonical": "ont.entity.order / ont.state.membership / ont.entity.product_offering", "aliases": ["会员费", "超级会员费", "plus会员费"]}
+{"canonical": "ont.case.complaint", "aliases": ["投诉", "工单", "和解", "完结", "ComplaintCase 投诉工单", "ComplaintCase", "投诉工单", "Case: ComplaintCase 投诉工单"]}
+{"canonical": "ont.event.collection_call", "aliases": ["催收", "通话", "CollectionCallEvent 催收通话事件", "CollectionCallEvent", "催收通话事件", "Event: CollectionCallEvent 催收通话事件"]}
+{"canonical": "ont.observation.call_insight", "aliases": ["意图识别", "情绪识别", "ASR", "CallInsightObservation 通话识别结果", "CallInsightObservation", "通话识别结果", "Observation: CallInsightObservation 通话识别结果"]}
+{"canonical": "fuid, uid", "aliases": ["用户ID"]}
+{"canonical": "order_id, forder_id", "aliases": ["订单ID", "订单号"]}
+{"canonical": "forder_state, fsale_state", "aliases": ["订单状态"]}
+{"canonical": "fcreate_time", "aliases": ["下单时间"]}
+{"canonical": "f2nd_approve_time", "aliases": ["二审通过时间"]}
+{"canonical": "fclose_time", "aliases": ["关单时间"]}
+{"canonical": "faccount_date, forder_deal_time", "aliases": ["成交", "入账日期"]}
+{"canonical": "fproduct_id, fsku_id, frisk_product_code", "aliases": ["产品"]}
+{"canonical": "fbusiness_*, fcompany_id, frisk_product_code", "aliases": ["业务线"]}
+{"canonical": "fcurrent_overdue_day", "aliases": ["当前逾期天数"]}
+{"canonical": "fcurrent_overdue_captial", "aliases": ["当前逾期本金"]}
+{"canonical": "fcurrent_left_fcapital", "aliases": ["当前剩余本金"]}
+{"canonical": "fday_payed_total", "aliases": ["当日还款金额"]}
+{"canonical": "fclear_date", "aliases": ["结清日期"]}
+{"canonical": "frepay_id", "aliases": ["账单号"]}
+{"canonical": "frepay_overdue", "aliases": ["账单当前逾期天数"]}
+{"canonical": "frepay_capital", "aliases": ["待还本金"]}
+{"canonical": "f_p_date", "aliases": ["快照日期"]}
+{"canonical": "ont.case.complaint.external", "aliases": ["外部投诉", "投诉工单", "外部投诉工单"]}
