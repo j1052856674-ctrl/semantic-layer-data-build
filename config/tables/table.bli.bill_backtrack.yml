@@ -1,4 +1,4 @@
-logical_id: table.bli.bill_backtrack
+id: table.bli.bill_backtrack
 logical_name: 账单历史回溯表（日快照）表
 aliases: []
 physical_instances:

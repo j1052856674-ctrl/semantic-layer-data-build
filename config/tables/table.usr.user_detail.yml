@@ -1,4 +1,4 @@
-logical_id: table.usr.user_detail
+id: table.usr.user_detail
 logical_name: 用户明细宽表
 aliases: []
 physical_instances:

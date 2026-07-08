@@ -1,0 +1,13 @@
+id: rule.mb.membership_fee_scope
+name: 会员费范围判定
+sql: fee_type = 'membership'
+description: 会员费范围判定
+tables:
+- table.mb.vip_history_purchase
+fields:
+- fee_type
+status: draft
+version: 1.0.0
+created_at: '2026-07-03T14:23:01Z'
+updated_at: '2026-07-03T14:23:01Z'
+updated_by: system

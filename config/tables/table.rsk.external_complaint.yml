@@ -1,4 +1,4 @@
-logical_id: table.rsk.external_complaint
+id: table.rsk.external_complaint
 logical_name: 外部投诉工单表
 aliases: []
 physical_instances:

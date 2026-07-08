@@ -1,0 +1,44 @@
+id: ont.entity.repayment_bill
+name: 还款账单
+type: Entity
+tables:
+- table.usr.user_bill
+key_fields:
+- frepay_id
+states: []
+metrics: []
+fields:
+- name: frepay_id
+  type: string
+  description: 账单号
+- name: forder_id
+  type: string
+  description: 订单ID
+- name: fuid
+  type: int
+  description: 用户uid
+- name: frepay_index
+  type: int
+  description: 账单序号
+- name: frepay_type
+  type: string
+  description: 还款类型
+- name: fbill_date
+  type: timestamp
+  description: 出账日期
+- name: frepay_date
+  type: timestamp
+  description: 约定还款日
+- name: fcapital
+  type: float
+  description: 应还本金
+- name: fmon_fee
+  type: float
+  description: 应还费用
+- name: frepay_state
+  type: string
+  description: 还款状态
+status: confirmed
+version: "1.0.0"
+created_at: "2026-07-03T14:23:01Z"
+updated_at: "2026-07-03T14:23:01Z"

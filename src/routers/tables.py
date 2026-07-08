@@ -2,7 +2,7 @@ from fastapi import APIRouter, Query, Depends
 from typing import Optional
 from datetime import datetime
 
-from src.models.table import TableCreate, TableUpdate, TableConfig
+from src.models.table import TableCreate, TableUpdate, Table
 from src.models.common import APIResponse, PaginatedResponse
 from src.services.config_service import ConfigService
 from src.utils.errors import NotFoundError, ValidationError
@@ -14,21 +14,22 @@ def get_config_service() -> ConfigService:
     return ConfigService()
 
 
-@router.post("/tables", response_model=APIResponse[TableConfig])
+@router.post("/tables", response_model=APIResponse[Table])
 async def create_table(table: TableCreate, config_service: ConfigService = Depends(get_config_service)):
-    existing = config_service.load("table", table.name)
+    table_id = table.id
+    existing = config_service.load("table", table_id)
     if existing:
-        raise ValidationError(f"Table {table.name} 已存在")
+        raise ValidationError(f"Table {table_id} 已存在")
 
     data = table.model_dump()
-    data["created_at"] = datetime.now()
+    data["created_at"] = datetime.now().isoformat()
     data["updated_at"] = data["created_at"]
 
-    config_service.save("table", table.name, data)
-    return APIResponse(data=TableConfig(**data))
+    config_service.save("table", table_id, data)
+    return APIResponse(data=Table(**data))
 
 
-@router.get("/tables", response_model=APIResponse[PaginatedResponse[TableConfig]])
+@router.get("/tables", response_model=APIResponse[PaginatedResponse[Table]])
 async def list_tables(
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100),
@@ -42,7 +43,7 @@ async def list_tables(
 
     return APIResponse(
         data=PaginatedResponse(
-            items=[TableConfig(**t) for t in tables[start:end]],
+            items=[Table(**t) for t in tables[start:end]],
             total=total,
             page=page,
             page_size=page_size,
@@ -50,33 +51,33 @@ async def list_tables(
     )
 
 
-@router.get("/tables/{table_name}", response_model=APIResponse[TableConfig])
-async def get_table(table_name: str, config_service: ConfigService = Depends(get_config_service)):
-    data = config_service.load("table", table_name)
+@router.get("/tables/{table_id}", response_model=APIResponse[Table])
+async def get_table(table_id: str, config_service: ConfigService = Depends(get_config_service)):
+    data = config_service.load("table", table_id)
     if not data:
-        raise NotFoundError(f"Table {table_name} 不存在")
-    return APIResponse(data=TableConfig(**data))
+        raise NotFoundError(f"Table {table_id} 不存在")
+    return APIResponse(data=Table(**data))
 
 
-@router.put("/tables/{table_name}", response_model=APIResponse[TableConfig])
-async def update_table(table_name: str, update: TableUpdate, config_service: ConfigService = Depends(get_config_service)):
-    data = config_service.load("table", table_name)
+@router.put("/tables/{table_id}", response_model=APIResponse[Table])
+async def update_table(table_id: str, update: TableUpdate, config_service: ConfigService = Depends(get_config_service)):
+    data = config_service.load("table", table_id)
     if not data:
-        raise NotFoundError(f"Table {table_name} 不存在")
+        raise NotFoundError(f"Table {table_id} 不存在")
 
     update_data = update.model_dump(exclude_unset=True)
     for field, value in update_data.items():
         data[field] = value
-    data["updated_at"] = datetime.now()
+    data["updated_at"] = datetime.now().isoformat()
 
-    config_service.save("table", table_name, data)
-    return APIResponse(data=TableConfig(**data))
+    config_service.save("table", table_id, data)
+    return APIResponse(data=Table(**data))
 
 
-@router.delete("/tables/{table_name}")
-async def delete_table(table_name: str, config_service: ConfigService = Depends(get_config_service)):
-    data = config_service.load("table", table_name)
+@router.delete("/tables/{table_id}")
+async def delete_table(table_id: str, config_service: ConfigService = Depends(get_config_service)):
+    data = config_service.load("table", table_id)
     if not data:
-        raise NotFoundError(f"Table {table_name} 不存在")
-    config_service.delete("table", table_name)
-    return APIResponse(data={"message": "Table 已删除", "name": table_name})
+        raise NotFoundError(f"Table {table_id} 不存在")
+    config_service.delete("table", table_id)
+    return APIResponse(data={"message": "Table 已删除", "id": table_id})

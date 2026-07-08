@@ -1,0 +1,24 @@
+# ont.state.repayment_bill_state.yml
+# State: RepaymentBillState 还款账单状态
+
+id: ont.state.repayment_bill_state
+name: 还款账单状态
+type: State
+tables: []
+key_fields: []
+states: []
+metrics: []
+fields:
+  - name: frepay_id
+    type: string
+    description: 账单号
+  - name: frepay_state
+    type: string
+    description: 还款状态
+  - name: fsub_repay_state
+    type: string
+    description: 衍生还款状态
+status: active
+version: "1.0.0"
+created_at: "2026-07-03T14:23:01Z"
+updated_at: "2026-07-03T14:23:01Z"

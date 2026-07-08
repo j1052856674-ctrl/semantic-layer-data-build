@@ -1,0 +1,41 @@
+# ont.state.order_state.yml
+# State: OrderState 订单状态
+
+id: ont.state.order_state
+name: 订单状态
+type: State
+tables: []
+key_fields: []
+states:
+  - id: 20
+    name: 订单关闭
+  - id: 350
+    name: 审核通过
+  - id: 355
+    name: 发货
+  - id: 360
+    name: 订单完成
+  - id: 400
+    name: 等待还款
+  - id: 410
+    name: 逾期
+  - id: 430
+    name: 还款成功
+metrics: []
+fields:
+  - name: forder_state
+    type: int
+    description: 订单状态码
+  - name: fsale_state
+    type: int
+    description: 电商订单状态
+  - name: fpay_state
+    type: int
+    description: 首付支付状态
+  - name: faccept_state
+    type: int
+    description: 接单状态
+status: active
+version: "1.0.0"
+created_at: "2026-07-03T14:23:01Z"
+updated_at: "2026-07-03T14:23:01Z"

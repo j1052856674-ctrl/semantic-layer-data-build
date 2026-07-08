@@ -1,4 +1,4 @@
-logical_id: table.bli.order_repay_balance
+id: table.bli.order_repay_balance
 logical_name: 订单还款-余额月快照宽表
 aliases: []
 physical_instances:

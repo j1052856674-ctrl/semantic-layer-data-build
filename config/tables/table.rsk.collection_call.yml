@@ -1,4 +1,4 @@
-logical_id: table.rsk.collection_call
+id: table.rsk.collection_call
 logical_name: 催收通话记录表
 aliases: []
 physical_instances:

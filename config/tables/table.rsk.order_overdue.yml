@@ -1,4 +1,4 @@
-logical_id: table.rsk.order_overdue
+id: table.rsk.order_overdue
 logical_name: 订单级逾期标签表
 aliases: []
 physical_instances:

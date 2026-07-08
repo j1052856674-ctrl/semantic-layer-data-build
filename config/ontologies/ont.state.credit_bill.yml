@@ -1,0 +1,21 @@
+# ont.state.credit_bill.yml
+# State: CreditBillState 账单状态
+
+id: ont.state.credit_bill
+name: 账单状态
+type: State
+tables: []
+key_fields: []
+states: []
+metrics: []
+fields:
+  - name: fbill_state
+    type: string
+    description: 账单状态
+  - name: frepay_status
+    type: string
+    description: 还款状态
+status: active
+version: "1.0.0"
+created_at: "2026-07-03T14:23:01Z"
+updated_at: "2026-07-03T14:23:01Z"

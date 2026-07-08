@@ -1,4 +1,4 @@
-logical_id: table.eco.order_scene
+id: table.eco.order_scene
 logical_name: 订单场景流水表
 aliases: []
 physical_instances:

@@ -1,0 +1,22 @@
+id: metric.会员费
+name: 会员费
+aliases:
+- 会员费
+- 会员费金额汇总，范围限定为开通超级会员订单中的超级会员/plus会员并过滤超市卡
+- 会员费金额汇总
+- 范围限定为开通超级会员订单中的超级会员
+- plus会员并过滤超市卡
+description: 会员费金额汇总，范围限定为开通超级会员订单中的超级会员/plus会员并过滤超市卡
+grain: forder_id
+primary_table: lx_dws.dws_txn_all_cash_vip_order_detail_di
+table_id: table.mb.vip_history_purchase
+value_field: 待确认金额字段
+unit: 待确认
+business_context: membership_order
+runtime_scope_source: data/governance/runtime-scope-contract.md
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+ontology_id: ont.entity.order, ont.state.membership, ont.entity.product_offering
+rule_ids:
+- rule.mb.membership_fee_scope

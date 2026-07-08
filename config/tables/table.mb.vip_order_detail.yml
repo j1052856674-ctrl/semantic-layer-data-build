@@ -1,4 +1,4 @@
-logical_id: table.mb.vip_order_detail
+id: table.mb.vip_order_detail
 logical_name: 会员VIP订单明细表
 aliases: []
 physical_instances:

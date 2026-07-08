@@ -22,7 +22,7 @@ async def create_ontology(ontology: OntologyCreate, config_service: ConfigServic
 
     data = ontology.model_dump()
     data["status"] = "active"
-    data["created_at"] = datetime.now()
+    data["created_at"] = datetime.now().isoformat()
     data["updated_at"] = data["created_at"]
 
     config_service.save("ontology", ontology.id, data)

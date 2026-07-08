@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from src.routers import rules, ontologies, tables, metrics, sync, query, health
+from src.routers import rules, ontologies, tables, metrics, sync, query, health, feedback, relationships
 from src.middleware.audit_middleware import AuditMiddleware
 
 app = FastAPI(title="语义层统一配置 API", version="4.0.0")
@@ -15,3 +15,5 @@ app.include_router(metrics.router, prefix="/api/v1/config", tags=["metrics"])
 app.include_router(sync.router, prefix="/api/v1/config", tags=["sync"])
 app.include_router(query.router, prefix="/api/v1/query", tags=["query"])
 app.include_router(health.router, prefix="/api/v1/config", tags=["health"])
+app.include_router(feedback.router, prefix="/api/v1", tags=["feedback"])
+app.include_router(relationships.router, prefix="/api/v1", tags=["relationships"])

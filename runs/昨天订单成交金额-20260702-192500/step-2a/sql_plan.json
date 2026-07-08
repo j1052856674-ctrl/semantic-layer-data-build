@@ -1,0 +1,26 @@
+{
+  "ontology": "ont.entity.order",
+  "physical_table": "dp_fk_mart.fkfx_order_detail",
+  "metric": "metric.成交总金额",
+  "field_mapping": {
+    "ftotal_amount": "ont.entity.order.amount"
+  },
+  "sql": "SELECT SUM(ftotal_amount) / 100 AS total_trade_amount FROM dp_fk_mart.fkfx_order_detail WHERE faccount_date = DATE_SUB(CURRENT_DATE, 1) AND forder_state >= 360 AND fis_test_order = 0",
+  "filters": [
+    {
+      "rule_id": "rule.order_trade_success",
+      "sql_expression": "forder_state >= 360",
+      "description": "交易订单成功/成交判定"
+    },
+    {
+      "rule_id": "rule.exclude_test_order",
+      "sql_expression": "fis_test_order = 0",
+      "description": "剔除测试单"
+    }
+  ],
+  "notes": [
+    "金额字段 ftotal_amount 单位为分，需要除以 100",
+    "使用 faccount_date 作为成交日期筛选昨天数据",
+    "表为非分区表"
+  ]
+}

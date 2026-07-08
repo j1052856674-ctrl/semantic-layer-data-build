@@ -2,6 +2,7 @@ import yaml
 from pathlib import Path
 from typing import Optional, List
 from src.config import RULES_DIR, ONTOLOGIES_DIR, TABLES_DIR, METRICS_DIR
+from src.models.ontology import Relationship
 
 
 class ConfigService:
@@ -70,12 +71,59 @@ class ConfigService:
                 results.append(data)
         return results
 
+    def exists(self, entity_type: str, entity_id: str) -> bool:
+        """检查实体是否存在。"""
+        path = self._entity_path(entity_type, entity_id)
+        return path.exists()
+
     def delete(self, entity_type: str, entity_id: str):
-        """删除实体文件。"""
+        """删除实体。"""
         path = self._entity_path(entity_type, entity_id)
         if path.exists():
             path.unlink()
 
-    def exists(self, entity_type: str, entity_id: str) -> bool:
-        """检查实体是否存在。"""
-        return self._entity_path(entity_type, entity_id).exists()
+    def get_table_by_physical_name(self, physical_name: str) -> Optional[dict]:
+        """根据物理表名查找对应的逻辑表。"""
+        for table in self.list_all("table"):
+            for instance in table.get("physical_instances", []):
+                if instance.get("physical_name") == physical_name:
+                    return table
+        return None
+
+    # ======================================================================
+    # Ontology 关系查询（v5.2 新增）
+    # ======================================================================
+
+    def get_ontology_relationships(
+        self, ontology_id: str
+    ) -> Optional[List[Relationship]]:
+        """获取实体的关联关系列表
+
+        加载 ontology YAML，返回 relationships 字段。
+        如果 ontology 不存在或没有 relationships 定义，返回 None。
+        """
+        data = self.load("ontology", ontology_id)
+        if data is None:
+            return None
+
+        raw_relationships = data.get("relationships")
+        if raw_relationships is None:
+            return None
+
+        try:
+            return [Relationship(**r) for r in raw_relationships]
+        except Exception:
+            # relationships 定义格式无效
+            return None
+
+    def get_related_ontologies(self, ontology_id: str) -> List[str]:
+        """获取关联的实体 ID 列表
+
+        遍历 ontology 的 relationships，提取所有 target 字段。
+        如果 ontology 不存在或没有 relationships，返回空列表。
+        """
+        relationships = self.get_ontology_relationships(ontology_id)
+        if relationships is None:
+            return []
+
+        return [rel.target for rel in relationships]

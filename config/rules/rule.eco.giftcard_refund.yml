@@ -1,0 +1,13 @@
+id: rule.eco.giftcard_refund
+name: 礼品卡退款判定
+sql: forder_state < 0
+description: 礼品卡退款订单判定，负数状态表示退款
+tables:
+- table.eco.giftcard_order
+fields:
+- forder_state
+status: draft
+version: 1.0.0
+created_at: '2026-07-03T14:23:01Z'
+updated_at: '2026-07-03T14:23:01Z'
+updated_by: system

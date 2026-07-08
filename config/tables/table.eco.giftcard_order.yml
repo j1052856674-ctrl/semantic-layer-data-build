@@ -1,4 +1,4 @@
-logical_id: table.eco.giftcard_order
+id: table.eco.giftcard_order
 logical_name: 用户礼品卡（超市卡）订单宽表
 aliases: []
 physical_instances:

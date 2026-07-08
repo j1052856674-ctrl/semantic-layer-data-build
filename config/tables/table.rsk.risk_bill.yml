@@ -1,4 +1,4 @@
-logical_id: table.rsk.risk_bill
+id: table.rsk.risk_bill
 logical_name: 风控账单宽表
 aliases: []
 physical_instances:

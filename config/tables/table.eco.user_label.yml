@@ -1,4 +1,4 @@
-logical_id: table.eco.user_label
+id: table.eco.user_label
 logical_name: 电商业务-用户标签集合表
 aliases: []
 physical_instances:

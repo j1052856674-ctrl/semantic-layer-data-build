@@ -1,4 +1,4 @@
-logical_id: table.mb.vip_history_purchase
+id: table.mb.vip_history_purchase
 logical_name: 会员（超级会员）历史购买退费成功开通续费表
 aliases: []
 physical_instances:

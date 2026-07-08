@@ -1,0 +1,18 @@
+id: metric.优惠金额
+name: 优惠金额
+aliases:
+- 优惠金额
+- 订单优惠金额汇总
+description: 订单优惠金额汇总
+grain: order_id
+primary_table: dp_fk_mart.fkfx_order_detail
+table_id: table.ord.order_wide
+value_field: fdiscount_amount / freduce_amount
+unit: 分
+business_context: general_order
+runtime_scope_source: data/governance/runtime-scope-contract.md
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+ontology_id: ont.entity.order
+rule_ids: []

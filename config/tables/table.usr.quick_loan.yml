@@ -1,4 +1,4 @@
-logical_id: table.usr.quick_loan
+id: table.usr.quick_loan
 logical_name: 极速借钱宽表
 aliases: []
 physical_instances:

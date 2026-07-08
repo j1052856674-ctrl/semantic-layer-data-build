@@ -1,0 +1,2 @@
+# 标记 Registry 为 generated 文件，减少 PR diff 噪音
+data/semantic-registry/*.jsonl linguist-generated=true

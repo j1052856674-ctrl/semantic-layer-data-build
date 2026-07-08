@@ -1,4 +1,4 @@
-logical_id: table.usr.user_basic_tags
+id: table.usr.user_basic_tags
 logical_name: 用户基础信息标签宽表
 aliases: []
 physical_instances:

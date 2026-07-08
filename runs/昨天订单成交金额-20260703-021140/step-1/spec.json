@@ -1,0 +1,39 @@
+{
+  "task_type": "simple_query",
+  "business_question": "查询昨日成交订单总金额",
+  "ontology_targets": [
+    {
+      "node": "ont.entity.order",
+      "type": "entity",
+      "confidence": "high",
+      "reason": "命中关键词: [\"订单\", \"成交\", \"金额\"]"
+    }
+  ],
+  "analytics_targets": {
+    "metrics": [
+      "metric.成交总金额"
+    ],
+    "dimensions": [],
+    "features": []
+  },
+  "mapping_targets": {
+    "tables": [
+      "dp_fk_mart.fkfx_order_detail"
+    ],
+    "fields": [
+      "ftotal_amount",
+      "faccount_date",
+      "forder_state",
+      "fis_test_order"
+    ],
+    "rules": [
+      "rule.order_trade_success",
+      "rule.exclude_test_order",
+      "rule.bill_amount_unit_cent"
+    ]
+  },
+  "clarification": {
+    "required": false,
+    "questions": []
+  }
+}

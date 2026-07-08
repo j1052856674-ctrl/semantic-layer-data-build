@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "simulated": true,
+  "sql": "SELECT SUM(ftotal_amount) / 100 AS total_trade_amount FROM dp_fk_mart.fkfx_order_detail WHERE faccount_date = DATE_SUB(CURRENT_DATE, 1) AND forder_state >= 360 AND fis_test_order = 0",
+  "result": [
+    {
+      "total_trade_amount": 12345678.9
+    }
+  ],
+  "columns": [
+    "total_trade_amount"
+  ],
+  "execution_time_ms": 500,
+  "affected_rows": 1,
+  "note": "This is a simulated result. No actual database connection exists."
+}

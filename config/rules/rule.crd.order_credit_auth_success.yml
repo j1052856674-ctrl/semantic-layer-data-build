@@ -1,0 +1,13 @@
+id: rule.crd.order_credit_auth_success
+name: 授信订单授权成功判定
+sql: forder_state >= 360
+description: 授信订单授权成功判定
+tables:
+- table.crd.credit_limit
+fields:
+- forder_state
+status: draft
+version: 1.0.0
+created_at: '2026-07-03T14:23:01Z'
+updated_at: '2026-07-03T14:23:01Z'
+updated_by: system

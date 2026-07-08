@@ -10,6 +10,7 @@ tables:
   - table.eco.order_detail
   - table.eco.order_scene
   - table.eco.giftcard_order
+  - table.ord.order_wide
 
 # 关键字段
 key_fields:
@@ -59,3 +60,20 @@ status: active
 version: "1.0.0"
 created_at: "2026-07-03T14:23:01Z"
 updated_at: "2026-07-03T14:23:01Z"
+
+# 实体关系（v5.2 新增）
+relationships:
+  - target: ont.entity.user
+    relation_type: placed_by
+    paths:
+      - id: path_order_user_detail
+        from_table: table.ord.order_wide
+        to_table: table.usr.user_detail
+        join_type: LEFT JOIN
+        conditions:
+          - left_field: fuid
+            right_field: fuid
+            operator: "="
+        cardinality: "N:1"
+        priority: 1
+        description: "订单通过 fuid 关联用户详情表"

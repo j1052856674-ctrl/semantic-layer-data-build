@@ -1,0 +1,22 @@
+id: metric.成交总金额
+name: 成交总金额
+aliases:
+- 成交总金额
+- 成交额
+- 成功/成交订单金额汇总
+- 成功
+- 成交订单金额汇总
+description: 成功/成交订单金额汇总
+grain: order_id
+ontology_id: ont.entity.order
+primary_table: dp_fk_mart.fkfx_order_detail
+table_id: table.ord.order_wide
+value_field: ftotal_amount
+unit: 分
+business_context: general_order
+runtime_scope_source: data/governance/runtime-scope-contract.md
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+rule_ids:
+- rule.ord.order_trade_success

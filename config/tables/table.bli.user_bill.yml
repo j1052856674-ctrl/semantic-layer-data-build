@@ -1,4 +1,4 @@
-logical_id: table.bli.user_bill
+id: table.bli.user_bill
 logical_name: 用户账单宽表
 aliases: []
 physical_instances:

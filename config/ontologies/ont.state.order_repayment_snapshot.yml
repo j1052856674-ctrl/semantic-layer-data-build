@@ -1,0 +1,27 @@
+# ont.state.order_repayment_snapshot.yml
+# State: OrderRepaymentSnapshot 订单还款状态日快照
+
+id: ont.state.order_repayment_snapshot
+name: 订单还款状态日快照
+type: State
+tables: []
+key_fields: []
+states: []
+metrics: []
+fields:
+  - name: forder_id
+    type: string
+    description: 订单ID
+  - name: frepay_status
+    type: string
+    description: 还款状态
+  - name: foverdue_days
+    type: int
+    description: 逾期天数
+  - name: fremain_capital
+    type: float
+    description: 剩余本金
+status: active
+version: "1.0.0"
+created_at: "2026-07-03T14:23:01Z"
+updated_at: "2026-07-03T14:23:01Z"

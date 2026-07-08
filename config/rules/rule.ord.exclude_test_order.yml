@@ -1,0 +1,13 @@
+id: rule.ord.exclude_test_order
+name: 剔除测试单
+sql: fis_test_order = 0
+description: 指标口径中是否剔除测试单
+tables:
+- table.eco.order_detail
+fields:
+- fis_test_order
+status: draft
+version: 1.0.0
+created_at: '2026-07-03T14:23:01Z'
+updated_at: '2026-07-03T14:23:01Z'
+updated_by: system

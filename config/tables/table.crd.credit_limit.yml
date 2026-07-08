@@ -1,4 +1,4 @@
-logical_id: table.crd.credit_limit
+id: table.crd.credit_limit
 logical_name: 授信-各类型额度基础表
 aliases: []
 physical_instances:

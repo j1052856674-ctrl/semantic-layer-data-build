@@ -1,0 +1,24 @@
+# ont.state.risk_level.yml
+# State: RiskLevelState 用户风险分层状态
+
+id: ont.state.risk_level
+name: 用户风险分层状态
+type: State
+tables: []
+key_fields: []
+states: []
+metrics: []
+fields:
+  - name: fuid
+    type: int
+    description: 用户uid
+  - name: frisk_level
+    type: string
+    description: 风险等级
+  - name: frisk_score
+    type: float
+    description: 风险评分
+status: active
+version: "1.0.0"
+created_at: "2026-07-03T14:23:01Z"
+updated_at: "2026-07-03T14:23:01Z"

@@ -1,0 +1,41 @@
+id: ont.entity.user
+name: 用户
+type: Entity
+tables:
+- table.usr.user_detail
+- table.usr.user_basic_tags
+key_fields:
+- fuid
+states: []
+metrics: []
+fields:
+- name: fuid
+  type: int
+  description: 用户uid
+- name: uid
+  type: int
+  description: 用户基础信息标签宽表主键
+- name: fmobile
+  type: string
+  description: 手机号
+status: draft_pending_business_review
+version: "1.0.0"
+created_at: "2026-07-03T14:23:01Z"
+updated_at: "2026-07-03T14:23:01Z"
+
+# 实体关系（v5.2 新增）
+relationships:
+  - target: ont.entity.order
+    relation_type: has_orders
+    paths:
+      - id: path_user_order_detail
+        from_table: table.usr.user_detail
+        to_table: table.eco.order_detail
+        join_type: LEFT JOIN
+        conditions:
+          - left_field: fuid
+            right_field: fuid
+            operator: "="
+        cardinality: "1:N"
+        priority: 1
+        description: "用户有多个订单（1:N 关系，会导致粒度膨胀）"

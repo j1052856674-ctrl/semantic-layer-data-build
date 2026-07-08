@@ -21,7 +21,7 @@ async def create_metric(metric: MetricCreate, config_service: ConfigService = De
         raise ValidationError(f"Metric {metric.id} 已存在")
 
     data = metric.model_dump()
-    data["created_at"] = datetime.now()
+    data["created_at"] = datetime.now().isoformat()
     data["updated_at"] = data["created_at"]
 
     config_service.save("metric", metric.id, data)
@@ -34,20 +34,25 @@ async def list_metrics(
     page_size: int = Query(20, ge=1, le=100),
     config_service: ConfigService = Depends(get_config_service),
 ):
-    metrics = config_service.list_all("metric")
+    try:
+        metrics = config_service.list_all("metric")
 
-    total = len(metrics)
-    start = (page - 1) * page_size
-    end = start + page_size
+        total = len(metrics)
+        start = (page - 1) * page_size
+        end = start + page_size
 
-    return APIResponse(
-        data=PaginatedResponse(
-            items=[Metric(**m) for m in metrics[start:end]],
-            total=total,
-            page=page,
-            page_size=page_size,
+        return APIResponse(
+            data=PaginatedResponse(
+                items=[Metric(**m) for m in metrics[start:end]],
+                total=total,
+                page=page,
+                page_size=page_size,
+            )
         )
-    )
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise
 
 
 @router.get("/metrics/{metric_id}", response_model=APIResponse[Metric])

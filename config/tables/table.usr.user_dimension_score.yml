@@ -1,4 +1,4 @@
-logical_id: table.usr.user_dimension_score
+id: table.usr.user_dimension_score
 logical_name: 用户维度评分宽表
 aliases: []
 physical_instances:

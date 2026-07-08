@@ -1,0 +1,101 @@
+mappings:
+  dp_fk_mart.fkfx_order_backtrack_day:
+    logical_id: table.bli.user_bill
+    engine: starrocks
+    file_path: ..\tables\table.bli.user_bill.yml
+  dp_fk_mart.fkfx_repay_detail:
+    logical_id: table.rsk.risk_bill
+    engine: hive
+    file_path: ..\tables\table.rsk.risk_bill.yml
+  dp_jckx_mart.mis_union:
+    logical_id: table.bli.order_repay_balance
+    engine: hive
+    file_path: ..\tables\table.bli.order_repay_balance.yml
+  lx_dwd.dwd_rsk_all_credit_detail_df:
+    logical_id: table.crd.credit_limit
+    engine: hive
+    file_path: ..\tables\table.crd.credit_limit.yml
+  lx_dws.dws_ac_all_credit_order_detail_rt:
+    logical_id: table.crd.credit_raise_event
+    engine: starrocks
+    file_path: ..\tables\table.crd.credit_raise_event.yml
+  lx_dws.dws_mk_eco_buy_giftcard_detail_df1:
+    logical_id: table.eco.giftcard_purchase
+    engine: starrocks
+    file_path: ..\tables\table.eco.giftcard_purchase.yml
+  lx_dws.dws_mk_eco_buy_giftcard_detail_df:
+    logical_id: table.eco.giftcard_order
+    engine: hive
+    file_path: ..\tables\table.eco.giftcard_order.yml
+  lx_dwd.dwd_ord_eco_order_detail_df:
+    logical_id: table.eco.order_detail
+    engine: starrocks
+    file_path: ..\tables\table.eco.order_detail.yml
+  dp_fk_cm_mart.jy_order_scenes_new_driver_2:
+    logical_id: table.eco.order_scene
+    engine: hive
+    file_path: ..\tables\table.eco.order_scene.yml
+  dp_fk_mart.fkfx_order_detail:
+    logical_id: table.ord.order_wide
+    engine: hive
+    file_path: ..\tables\table.ord.order_wide.yml
+  lx_dws.dws_usr_eco_user_label_df:
+    logical_id: table.eco.user_label
+    engine: hive
+    file_path: ..\tables\table.eco.user_label.yml
+  lx_dws.dws_txn_all_cash_vip_order_detail_di:
+    logical_id: table.mb.vip_history_purchase
+    engine: starrocks
+    file_path: ..\tables\table.mb.vip_history_purchase.yml
+  lx_dws.dws_cash_vip_order_detail:
+    logical_id: table.mb.vip_order_detail
+    engine: hive
+    file_path: ..\tables\table.mb.vip_order_detail.yml
+  lx_dwd.dwd_col_all_collector_trans_result_df:
+    logical_id: table.rsk.call_transcription
+    engine: starrocks
+    file_path: ..\tables\table.rsk.call_transcription.yml
+  lx_dwd.dwd_col_rsk_cdr_sync_common_record_df:
+    logical_id: table.rsk.collection_call
+    engine: starrocks
+    file_path: ..\tables\table.rsk.collection_call.yml
+  dp_kf_mart.t_newticket_external_all:
+    logical_id: table.rsk.external_complaint
+    engine: starrocks
+    file_path: ..\tables\table.rsk.external_complaint.yml
+  dp_kf_mart.t_newticket_isr_all:
+    logical_id: table.rsk.internal_complaint
+    engine: starrocks
+    file_path: ..\tables\table.rsk.internal_complaint.yml
+  dp_jckx_mart.rmodel3_loanin_order_risk_label:
+    logical_id: table.rsk.order_overdue
+    engine: hive
+    file_path: ..\tables\table.rsk.order_overdue.yml
+  dp_fkqt_mart.all_user_risk_level_df:
+    logical_id: table.rsk.user_risk_level
+    engine: hive
+    file_path: ..\tables\table.rsk.user_risk_level.yml
+  dp_jckx_mart.rmodel3_daily_order_dz_score:
+    logical_id: table.usr.order_dimension_score
+    engine: hive
+    file_path: ..\tables\table.usr.order_dimension_score.yml
+  dp_jckx_mart.jsjq_wide_order_id:
+    logical_id: table.usr.quick_loan
+    engine: hive
+    file_path: ..\tables\table.usr.quick_loan.yml
+  dp_fk_mart.dws_usr_all_flag_df:
+    logical_id: table.usr.user_basic_tags
+    engine: starrocks
+    file_path: ..\tables\table.usr.user_basic_tags.yml
+  lx_dwd.dwd_usr_all_user_flag_df:
+    logical_id: table.usr.user_basic_tags
+    engine: hive
+    file_path: ..\tables\table.usr.user_basic_tags.yml
+  dp_fk_mart.fkfx_user_detail:
+    logical_id: table.usr.user_detail
+    engine: starrocks
+    file_path: ..\tables\table.usr.user_detail.yml
+  dp_jckx_mart.rmodel3_daily_user_dz_score:
+    logical_id: table.usr.user_dimension_score
+    engine: hive
+    file_path: ..\tables\table.usr.user_dimension_score.yml

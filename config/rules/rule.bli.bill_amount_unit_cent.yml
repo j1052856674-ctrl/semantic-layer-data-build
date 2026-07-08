@@ -1,0 +1,13 @@
+id: rule.bli.bill_amount_unit_cent
+name: 账单金额单位转换（分->元）
+sql: amount / 100
+description: 将账单金额从分转换为元
+tables:
+- table.bli.bill_backtrack
+fields:
+- amount
+status: draft
+version: 1.0.0
+created_at: '2026-07-03T14:23:01Z'
+updated_at: '2026-07-03T14:23:01Z'
+updated_by: system

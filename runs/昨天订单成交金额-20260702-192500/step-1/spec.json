@@ -1,0 +1,56 @@
+{
+  "ontology_routing": {
+    "ontology_node": "ont.entity.order",
+    "node_type": "Entity",
+    "physical_table": "dp_fk_mart.fkfx_order_detail",
+    "table_role": "P0 核心表",
+    "routing_confidence": "high"
+  },
+  "field_mappings": [
+    {
+      "semantic_concept": "metric.成交总金额",
+      "ontology_path": "ont.entity.order.amount.total_amount",
+      "physical_field": "ftotal_amount",
+      "field_role": "金额",
+      "semantic_slice": "amount",
+      "description": "订单总金额"
+    },
+    {
+      "semantic_concept": "时间维度-成交日期",
+      "ontology_path": "ont.entity.order.lifecycle.account_date",
+      "physical_field": "faccount_date",
+      "field_role": "时间节点",
+      "semantic_slice": "lifecycle",
+      "description": "成交/入账日期"
+    }
+  ],
+  "filters": [
+    {
+      "semantic_concept": "昨天",
+      "physical_field": "faccount_date",
+      "operator": "=",
+      "value": "2026-07-01",
+      "value_type": "date",
+      "reasoning": "昨天 = 今天(2026-07-02) - 1天 = 2026-07-01"
+    }
+  ],
+  "aggregation": {
+    "function": "SUM",
+    "field": "ftotal_amount",
+    "alias": "成交总金额"
+  },
+  "excluded_records": [
+    {
+      "rule": "rule.exclude_test_order",
+      "description": "剔除测试单",
+      "field": "fis_test_order",
+      "note": "待确认具体过滤条件"
+    }
+  ],
+  "sql_hint": {
+    "select": "SUM(ftotal_amount) AS 成交总金额",
+    "from": "dp_fk_mart.fkfx_order_detail",
+    "where": "faccount_date = '2026-07-01' AND (fis_test_order 过滤条件待确认)",
+    "note": "最终SQL需确认fis_test_order过滤规则"
+  }
+}

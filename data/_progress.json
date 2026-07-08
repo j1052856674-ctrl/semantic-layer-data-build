@@ -1,0 +1,19 @@
+{
+  "induction_count": 1,
+  "last_induction": "2026-06-16",
+  "last_cleanup": "2026-06-16",
+  "domains": ["user-credit", "risk-control", "order", "membership"],
+  "entities": ["用户", "账单", "超市卡订单", "外部投诉", "内部投诉", "催收记录", "用户风险", "客服通话识别", "电商订单", "VIP订单"],
+  "v1_final_excel": "data/supplements/语义层-v1-已完稿.xlsx",
+  "pending_supplements": null,
+  "phase0_completed": true,
+  "v1_completed": true,
+  "ai_routing_created": true,
+  "stats": {
+    "tables": 10,
+    "fields": 648,
+    "domains": 4,
+    "metrics_defined": 11,
+    "sql_examples": 6
+  }
+}

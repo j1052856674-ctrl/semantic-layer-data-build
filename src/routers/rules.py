@@ -22,7 +22,7 @@ async def create_rule(rule: RuleCreate, config_service: ConfigService = Depends(
         raise ValidationError(f"规则 {rule.id} 已存在")
 
     data = rule.model_dump()
-    data["created_at"] = datetime.now()
+    data["created_at"] = datetime.now().isoformat()
     data["updated_at"] = data["created_at"]
     data["updated_by"] = "system"
     data["version"] = "1.0.0"
@@ -75,7 +75,7 @@ async def update_rule(rule_id: str, update: RuleUpdate, config_service: ConfigSe
     update_data = update.model_dump(exclude_unset=True)
     for field, value in update_data.items():
         data[field] = value
-    data["updated_at"] = datetime.now()
+    data["updated_at"] = datetime.now().isoformat()
 
     config_service.save("rule", rule_id, data)
     return APIResponse(data=Rule(**data))

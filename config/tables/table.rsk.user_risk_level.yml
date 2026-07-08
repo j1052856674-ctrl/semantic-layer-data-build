@@ -1,4 +1,4 @@
-logical_id: table.rsk.user_risk_level
+id: table.rsk.user_risk_level
 logical_name: 用户风险分层表
 aliases: []
 physical_instances:

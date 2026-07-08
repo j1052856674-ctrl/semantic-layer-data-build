@@ -1,0 +1,19 @@
+id: metric.当前逾期订单数
+name: 当前逾期订单数
+aliases:
+- 当前逾期订单数
+- 观察日处于当前逾期状态的订单数量
+description: 观察日处于当前逾期状态的订单数量
+grain: fuid + forder_id + f_p_date
+primary_table: dp_fk_mart.fkfx_order_backtrack_day
+table_id: table.bli.bill_backtrack
+value_field: forder_id
+unit: count
+business_context: repayment_snapshot
+runtime_scope_source: data/governance/runtime-scope-contract.md
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+ontology_id: ont.state.order_repayment_snapshot
+rule_ids:
+- rule.bli.current_overdue

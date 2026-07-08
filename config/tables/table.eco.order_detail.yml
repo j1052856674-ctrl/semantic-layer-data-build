@@ -1,4 +1,4 @@
-logical_id: table.eco.order_detail
+id: table.eco.order_detail
 logical_name: 电商订单整合宽表
 aliases: []
 physical_instances:

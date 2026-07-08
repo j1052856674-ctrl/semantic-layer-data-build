@@ -1,0 +1,20 @@
+id: metric.当前逾期本金合计
+name: 当前逾期本金合计
+aliases:
+- 当前逾期本金合计
+- 观察日当前逾期本金汇总
+description: 观察日当前逾期本金汇总
+grain: fuid + forder_id + f_p_date
+primary_table: dp_fk_mart.fkfx_order_backtrack_day
+table_id: table.bli.bill_backtrack
+value_field: fcurrent_overdue_captial
+unit: 分
+business_context: repayment_snapshot
+runtime_scope_source: data/governance/runtime-scope-contract.md
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+ontology_id: ont.state.order_repayment_snapshot
+rule_ids:
+- rule.bli.bill_amount_unit_cent
+- rule.bli.current_overdue

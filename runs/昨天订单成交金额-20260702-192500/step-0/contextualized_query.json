@@ -1,0 +1,36 @@
+{
+  "original_query": "昨天订单成交金额",
+  "contextualized_query": {
+    "time_range": {
+      "original": "昨天",
+      "resolved": "2026-07-01",
+      "resolved_date": "2026-07-01"
+    },
+    "ontology_nodes": [
+      {
+        "node": "ont.entity.order",
+        "type": "Entity",
+        "confidence": "high",
+        "evidence": "查询包含'订单'，直接映射到订单实体"
+      }
+    ],
+    "metrics": [
+      {
+        "metric": "metric.成交总金额",
+        "ontology_path": "ont.entity.order.amount.total_amount",
+        "physical_field": "ftotal_amount",
+        "confidence": "high"
+      }
+    ],
+    "dimensions": [],
+    "filters": [
+      {
+        "field": "faccount_date",
+        "operator": "=",
+        "value": "2026-07-01",
+        "description": "昨天对应2026-07-01"
+      }
+    ]
+  },
+  "reasoning": "用户查询'昨天订单成交金额'，'昨天'对应2026-07-01（今天2026-07-02），'订单'映射到ont.entity.order，'成交金额'映射到指标metric.成交总金额，对应物理表dp_fk_mart.fkfx_order_detail的ftotal_amount字段，按faccount_date过滤。"
+}

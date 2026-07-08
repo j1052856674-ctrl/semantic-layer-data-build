@@ -1,4 +1,4 @@
-logical_id: table.crd.credit_raise_event
+id: table.crd.credit_raise_event
 logical_name: 授信提额事件宽表
 aliases: []
 physical_instances:

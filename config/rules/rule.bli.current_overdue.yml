@@ -1,0 +1,13 @@
+id: rule.bli.current_overdue
+name: 当前逾期判定
+sql: overdue_days > 0
+description: 当前逾期订单判定，逾期天数大于0
+tables:
+- table.bli.bill_backtrack
+fields:
+- overdue_days
+status: draft
+version: 1.0.0
+created_at: '2026-07-03T14:23:01Z'
+updated_at: '2026-07-03T14:23:01Z'
+updated_by: system

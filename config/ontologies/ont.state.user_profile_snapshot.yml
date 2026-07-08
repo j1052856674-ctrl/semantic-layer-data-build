@@ -1,0 +1,30 @@
+# ont.state.user_profile_snapshot.yml
+# State: UserProfileState 用户画像快照
+
+id: ont.state.user_profile_snapshot
+name: 用户画像快照
+type: State
+tables: []
+key_fields: []
+states: []
+metrics: []
+fields:
+  - name: fuid
+    type: int
+    description: 用户uid
+  - name: fage
+    type: int
+    description: 年龄
+  - name: fgender
+    type: string
+    description: 性别
+  - name: fincome_level
+    type: string
+    description: 收入等级
+  - name: fcredit_score
+    type: float
+    description: 信用评分
+status: active
+version: "1.0.0"
+created_at: "2026-07-03T14:23:01Z"
+updated_at: "2026-07-03T14:23:01Z"

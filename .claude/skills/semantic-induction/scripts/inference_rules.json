@@ -1,0 +1,457 @@
+{
+  "$schema": "inference-rules-schema-v1",
+  "description": "语义层数据归纳 — 推测规则配置。规则按 priority 顺序匹配，首次命中即停止。修改此文件即可扩展规则，无需改动 SKILL.md 或 export_excel.py。",
+  "semantic_type": {
+    "description": "字段名 → 语义类型推测（主键标识/外键引用/离散枚举/连续数值/时间/自由文本）",
+    "default": "离散枚举",
+    "default_confidence": "低",
+    "rules": [
+      {
+        "pattern": "*_id",
+        "condition": "is_primary_key",
+        "infer": "主键标识",
+        "confidence": "高",
+        "note": "主键ID字段"
+      },
+      {
+        "pattern": "*_id",
+        "condition": "not_primary_key",
+        "infer": "外键引用",
+        "confidence": "高",
+        "note": "外键ID字段"
+      },
+      {
+        "pattern": "*_key",
+        "condition": "is_primary_key",
+        "infer": "主键标识",
+        "confidence": "高",
+        "note": "主键字段"
+      },
+      {
+        "pattern": "*_key",
+        "condition": "not_primary_key",
+        "infer": "外键引用",
+        "confidence": "高",
+        "note": "外键字段"
+      },
+      {
+        "pattern": "*_status",
+        "condition": null,
+        "infer": "离散枚举",
+        "confidence": "高",
+        "note": "状态字段，枚举值有限"
+      },
+      {
+        "pattern": "*_type",
+        "condition": null,
+        "infer": "离散枚举",
+        "confidence": "高",
+        "note": "类型字段，枚举值有限"
+      },
+      {
+        "pattern": "*_flag",
+        "condition": null,
+        "infer": "离散枚举",
+        "confidence": "高",
+        "note": "标志位，通常 0/1 或布尔值"
+      },
+      {
+        "pattern": "is_*",
+        "condition": null,
+        "infer": "离散枚举",
+        "confidence": "高",
+        "note": "布尔判断字段（is_xxx）"
+      },
+      {
+        "pattern": "has_*",
+        "condition": null,
+        "infer": "离散枚举",
+        "confidence": "高",
+        "note": "布尔判断字段（has_xxx）"
+      },
+      {
+        "pattern": "*_amount",
+        "condition": null,
+        "infer": "连续数值",
+        "confidence": "高",
+        "note": "金额字段，数值连续"
+      },
+      {
+        "pattern": "*_days",
+        "condition": null,
+        "infer": "连续数值",
+        "confidence": "高",
+        "note": "天数字段，数值连续"
+      },
+      {
+        "pattern": "*_count",
+        "condition": null,
+        "infer": "连续数值",
+        "confidence": "高",
+        "note": "计数字段，数值连续"
+      },
+      {
+        "pattern": "*_rate",
+        "condition": null,
+        "infer": "连续数值",
+        "confidence": "高",
+        "note": "比率字段，数值连续"
+      },
+      {
+        "pattern": "*_score",
+        "condition": null,
+        "infer": "连续数值",
+        "confidence": "高",
+        "note": "评分字段，数值连续"
+      },
+      {
+        "pattern": "*_num",
+        "condition": null,
+        "infer": "连续数值",
+        "confidence": "中",
+        "note": "数字字段，需确认是否为连续值"
+      },
+      {
+        "pattern": "*_time",
+        "condition": null,
+        "infer": "时间",
+        "confidence": "高",
+        "note": "时间戳字段"
+      },
+      {
+        "pattern": "*_date",
+        "condition": null,
+        "infer": "时间",
+        "confidence": "高",
+        "note": "日期字段"
+      },
+      {
+        "pattern": "*_at",
+        "condition": null,
+        "infer": "时间",
+        "confidence": "高",
+        "note": "时间点字段（xxx_at）"
+      },
+      {
+        "pattern": "create_*",
+        "condition": null,
+        "infer": "时间",
+        "confidence": "高",
+        "note": "创建时间字段"
+      },
+      {
+        "pattern": "update_*",
+        "condition": null,
+        "infer": "时间",
+        "confidence": "高",
+        "note": "更新时间字段"
+      },
+      {
+        "pattern": "*_name",
+        "condition": null,
+        "infer": "自由文本",
+        "confidence": "高",
+        "note": "名称字段，自由文本"
+      },
+      {
+        "pattern": "*_phone",
+        "condition": null,
+        "infer": "自由文本",
+        "confidence": "高",
+        "note": "手机号，自由文本格式"
+      },
+      {
+        "pattern": "*_id_card",
+        "condition": null,
+        "infer": "自由文本",
+        "confidence": "高",
+        "note": "身份证号，自由文本格式"
+      },
+      {
+        "pattern": "*_address",
+        "condition": null,
+        "infer": "自由文本",
+        "confidence": "高",
+        "note": "地址字段，自由文本"
+      },
+      {
+        "pattern": "*_remark",
+        "condition": null,
+        "infer": "自由文本",
+        "confidence": "高",
+        "note": "备注字段，自由文本"
+      },
+      {
+        "pattern": "*_desc",
+        "condition": null,
+        "infer": "自由文本",
+        "confidence": "高",
+        "note": "描述字段，自由文本"
+      },
+      {
+        "pattern": "*_note",
+        "condition": null,
+        "infer": "自由文本",
+        "confidence": "高",
+        "note": "注释字段，自由文本"
+      },
+      {
+        "pattern": "*",
+        "condition": null,
+        "infer": "离散枚举",
+        "confidence": "低",
+        "note": "兜底规则——无法从字段名推断，默认离散枚举"
+      }
+    ]
+  },
+  "pii_level": {
+    "description": "字段名 → PII 等级推测（L0 普通 / L1 业务敏感 / L2 弱PII / L3 强PII）",
+    "default": "L0 普通",
+    "default_confidence": "低",
+    "rules": [
+      {
+        "pattern": "*_id_card",
+        "infer": "L3 强PII",
+        "confidence": "高",
+        "note": "身份证号——法定强PII"
+      },
+      {
+        "pattern": "*_phone",
+        "infer": "L3 强PII",
+        "confidence": "高",
+        "note": "手机号——可关联到自然人"
+      },
+      {
+        "pattern": "*_mobile",
+        "infer": "L3 强PII",
+        "confidence": "高",
+        "note": "手机号变体"
+      },
+      {
+        "pattern": "*_bank_card",
+        "infer": "L3 强PII",
+        "confidence": "高",
+        "note": "银行卡号——强PII"
+      },
+      {
+        "pattern": "*_bank_account",
+        "infer": "L3 强PII",
+        "confidence": "高",
+        "note": "银行账号——强PII"
+      },
+      {
+        "pattern": "*_address",
+        "infer": "L3 强PII",
+        "confidence": "中",
+        "note": "地址信息——可能为强PII"
+      },
+      {
+        "pattern": "*_name",
+        "infer": "L2 弱PII",
+        "confidence": "中",
+        "note": "姓名——个人标识信息"
+      },
+      {
+        "pattern": "*_age",
+        "infer": "L2 弱PII",
+        "confidence": "中",
+        "note": "年龄——个人属性"
+      },
+      {
+        "pattern": "*_birthday",
+        "infer": "L2 弱PII",
+        "confidence": "中",
+        "note": "生日——个人属性"
+      },
+      {
+        "pattern": "*_birth",
+        "infer": "L2 弱PII",
+        "confidence": "中",
+        "note": "出生日期——个人属性"
+      },
+      {
+        "pattern": "*_gender",
+        "infer": "L2 弱PII",
+        "confidence": "中",
+        "note": "性别——个人属性"
+      },
+      {
+        "pattern": "*_income",
+        "infer": "L2 弱PII",
+        "confidence": "中",
+        "note": "收入信息——敏感个人财务数据"
+      },
+      {
+        "pattern": "*_salary",
+        "infer": "L2 弱PII",
+        "confidence": "中",
+        "note": "薪资信息——敏感个人财务数据"
+      },
+      {
+        "pattern": "*_occupation",
+        "infer": "L2 弱PII",
+        "confidence": "中",
+        "note": "职业信息——个人属性"
+      },
+      {
+        "pattern": "*_job",
+        "infer": "L2 弱PII",
+        "confidence": "中",
+        "note": "工作信息——个人属性"
+      },
+      {
+        "pattern": "*_email",
+        "infer": "L2 弱PII",
+        "confidence": "高",
+        "note": "邮箱地址——可关联到自然人"
+      },
+      {
+        "pattern": "*_amount",
+        "infer": "L1 业务敏感",
+        "confidence": "中",
+        "note": "金额数据——业务敏感但非PII"
+      },
+      {
+        "pattern": "*_score",
+        "infer": "L1 业务敏感",
+        "confidence": "中",
+        "note": "评分数据——业务敏感"
+      },
+      {
+        "pattern": "*_days",
+        "infer": "L1 业务敏感",
+        "confidence": "中",
+        "note": "天数数据——业务敏感"
+      },
+      {
+        "pattern": "*_rate",
+        "infer": "L1 业务敏感",
+        "confidence": "中",
+        "note": "比率数据——业务敏感"
+      },
+      {
+        "pattern": "*_balance",
+        "infer": "L1 业务敏感",
+        "confidence": "中",
+        "note": "余额数据——业务敏感"
+      },
+      {
+        "pattern": "*_limit",
+        "infer": "L1 业务敏感",
+        "confidence": "中",
+        "note": "额度数据——业务敏感"
+      },
+      {
+        "pattern": "*",
+        "infer": "L0 普通",
+        "confidence": "低",
+        "note": "兜底规则——默认非敏感"
+      }
+    ]
+  },
+  "table_role": {
+    "description": "表特征 → 表角色推测（P0 核心表 / P1 辅助表 / P2 映射表 / P2 归档/临时表）",
+    "default": "P1 辅助表",
+    "default_confidence": "低",
+    "rules": [
+      {
+        "condition": "field_count >= 10 AND has_primary_key",
+        "infer": "P0 核心表",
+        "confidence": "高",
+        "note": "字段数>=10且含主键——推测为核心业务表"
+      },
+      {
+        "condition": "field_count >= 5 AND field_count <= 9 AND has_foreign_key",
+        "infer": "P1 辅助表",
+        "confidence": "中",
+        "note": "字段数5-9且含外键——推测为辅助/维度表"
+      },
+      {
+        "condition": "field_count < 5 OR (only_foreign_key_pairs AND field_count <= 5)",
+        "infer": "P2 映射表",
+        "confidence": "中",
+        "note": "字段数少或仅含外键对——推测为映射/关联表"
+      },
+      {
+        "condition": "table_name_matches: *_log",
+        "infer": "P2 归档/临时表",
+        "confidence": "高",
+        "note": "表名含 _log——推测为日志表"
+      },
+      {
+        "condition": "table_name_matches: *_hist",
+        "infer": "P2 归档/临时表",
+        "confidence": "高",
+        "note": "表名含 _hist——推测为历史归档表"
+      },
+      {
+        "condition": "table_name_matches: *_history",
+        "infer": "P2 归档/临时表",
+        "confidence": "高",
+        "note": "表名含 _history——推测为历史归档表"
+      },
+      {
+        "condition": "table_name_matches: *_bak",
+        "infer": "P2 归档/临时表",
+        "confidence": "高",
+        "note": "表名含 _bak——推测为备份表"
+      },
+      {
+        "condition": "table_name_matches: *_backup",
+        "infer": "P2 归档/临时表",
+        "confidence": "高",
+        "note": "表名含 _backup——推测为备份表"
+      },
+      {
+        "condition": "table_name_matches: *_tmp",
+        "infer": "P2 归档/临时表",
+        "confidence": "高",
+        "note": "表名含 _tmp——推测为临时表"
+      },
+      {
+        "condition": "table_name_matches: *_temp",
+        "infer": "P2 归档/临时表",
+        "confidence": "高",
+        "note": "表名含 _temp——推测为临时表"
+      },
+      {
+        "condition": "table_name_matches: *_snapshot",
+        "infer": "P2 归档/临时表",
+        "confidence": "高",
+        "note": "表名含 _snapshot——推测为快照表"
+      }
+    ]
+  },
+  "_meta": {
+    "version": "1.0.0",
+    "generated_from": [
+      ".claude/skills/semantic-induction/SKILL.md §推测规则",
+      ".claude/skills/semantic-induction/scripts/export_excel.py BUILTIN_RULES",
+      "docs/design/2026-06-12-semantic-induction-skill-design.md §7"
+    ],
+    "rule_count": {
+      "semantic_type": 28,
+      "pii_level": 23,
+      "table_role": 11,
+      "total": 62
+    },
+    "matching": {
+      "algorithm": "fnmatch (Unix glob)",
+      "order": "priority — 按 rules 数组顺序匹配，首次命中即停止",
+      "case_sensitive": false,
+      "condition_keys": {
+        "semantic_type": [
+          "is_primary_key",
+          "not_primary_key"
+        ],
+        "table_role": [
+          "field_count",
+          "has_primary_key",
+          "has_foreign_key",
+          "only_foreign_key_pairs",
+          "table_name_matches"
+        ]
+      }
+    }
+  }
+}

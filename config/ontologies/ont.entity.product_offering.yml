@@ -1,0 +1,30 @@
+id: ont.entity.product_offering
+name: 产品/商品/授信产品
+type: Entity
+tables: []
+key_fields: []
+states: []
+metrics: []
+fields:
+- name: fsku_id
+  type: string
+  description: 商品skuId
+- name: fproduct_id
+  type: string
+  description: 商品id
+- name: fproduct_info
+  type: string
+  description: 商品信息
+- name: frisk_product_code
+  type: string
+  description: 风控产品大类
+- name: frisk_product_name
+  type: string
+  description: 风控产品名称
+- name: frepayment_type
+  type: string
+  description: 还款方式
+status: draft_pending_business_review
+version: "1.0.0"
+created_at: "2026-07-03T14:23:01Z"
+updated_at: "2026-07-03T14:23:01Z"

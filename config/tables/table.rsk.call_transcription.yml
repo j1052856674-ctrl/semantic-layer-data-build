@@ -1,4 +1,4 @@
-logical_id: table.rsk.call_transcription
+id: table.rsk.call_transcription
 logical_name: 客服和催收通话内容识别表（语音转写文本）表
 aliases: []
 physical_instances:

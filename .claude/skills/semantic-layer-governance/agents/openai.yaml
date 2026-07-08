@@ -1,0 +1,4 @@
+interface:
+  display_name: "Semantic Layer Governance"
+  short_description: "Govern ontology semantic assets"
+  default_prompt: "Use $semantic-layer-governance to align semantic-layer evidence, ontology mappings, decision governance, and registry validation."

@@ -25,6 +25,7 @@ METRICS_DIR     = CONFIG / "metrics"
 CACHE_DIR   = RUNTIME / "cache"
 LOGS_DIR    = RUNTIME / "logs"
 STAGING_DIR = RUNTIME / "staging"
+FEEDBACK_DIR = RUNTIME / "feedback"
 
 # ============================================================================
 # 具体文件路径
@@ -47,7 +48,8 @@ GIT_USER_EMAIL = os.getenv("GIT_USER_EMAIL", "bot@example.com")
 def ensure_dirs():
     """确保所有必需的运行时目录存在。"""
     for path in [RULES_DIR, ONTOLOGIES_DIR, TABLES_DIR, METRICS_DIR,
-                  CACHE_DIR, LOGS_DIR, STAGING_DIR, GIT_REPO_PATH]:
+                  CACHE_DIR, LOGS_DIR, STAGING_DIR, GIT_REPO_PATH,
+                  FEEDBACK_DIR]:
         path.mkdir(parents=True, exist_ok=True)
 
 

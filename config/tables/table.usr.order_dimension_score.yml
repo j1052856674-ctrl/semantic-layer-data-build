@@ -1,4 +1,4 @@
-logical_id: table.usr.order_dimension_score
+id: table.usr.order_dimension_score
 logical_name: 订单维度评分宽表
 aliases: []
 physical_instances:

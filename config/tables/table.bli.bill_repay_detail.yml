@@ -1,4 +1,4 @@
-logical_id: table.bli.bill_repay_detail
+id: table.bli.bill_repay_detail
 logical_name: 账单宽表（还款明细）
 aliases: []
 physical_instances:

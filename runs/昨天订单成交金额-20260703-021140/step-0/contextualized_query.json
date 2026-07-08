@@ -1,0 +1,18 @@
+{
+  "original_query": "昨天订单成交金额",
+  "contextualized_query": "查询昨日成交订单总金额",
+  "time_context": {
+    "explicit_time": "昨天",
+    "resolved_time_range": "2026-07-02",
+    "needs_time_clarification": false,
+    "auto_default_applied": false
+  },
+  "conversation_refs": [],
+  "business_terms": [
+    "成交",
+    "订单",
+    "金额"
+  ],
+  "candidate_intent": "simple_query",
+  "confidence": 0.95
+}

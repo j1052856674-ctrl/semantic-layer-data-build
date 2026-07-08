@@ -1,0 +1,20 @@
+id: metric.超市卡退款金额
+name: 超市卡退款金额
+aliases:
+- 超市卡退款金额
+- 超市卡退款金额汇总
+description: 超市卡退款金额汇总
+grain: fgift_order_id
+primary_table: lx_dws.dws_mk_eco_buy_giftcard_detail_df1
+table_id: table.eco.giftcard_order
+value_field: frefund_amount
+unit: 待确认
+business_context: giftcard_order
+runtime_scope_source: data/governance/runtime-scope-contract.md
+version: 1.0.0
+created_at: '2026-07-03T00:00:00Z'
+updated_at: '2026-07-03T00:00:00Z'
+ontology_id: ont.entity.order
+rule_ids:
+- rule.eco.giftcard_refund
+- rule.eco.exclude_csj

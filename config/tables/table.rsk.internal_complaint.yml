@@ -1,4 +1,4 @@
-logical_id: table.rsk.internal_complaint
+id: table.rsk.internal_complaint
 logical_name: 内部投诉工单表
 aliases: []
 physical_instances:

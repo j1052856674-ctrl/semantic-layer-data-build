@@ -1,0 +1,13 @@
+id: rule.eco.exclude_csj
+name: 排除穿山甲渠道
+sql: fchannel != 'csj'
+description: 排除穿山甲渠道订单
+tables:
+- table.eco.order_detail
+fields:
+- fchannel
+status: draft
+version: 1.0.0
+created_at: '2026-07-03T14:23:01Z'
+updated_at: '2026-07-03T14:23:01Z'
+updated_by: system
